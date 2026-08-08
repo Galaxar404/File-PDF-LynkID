@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gap Year di Alam Gaib - Warung Bu Jum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5efe8;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .book-container {
+            max-width: 780px;
+            width: 100%;
+            background: #fffcf7;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            padding: 40px 60px 60px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        /* COVER - full page, no page number */
+        .cover-page {
+            text-align: center;
+            padding: 60px 30px 50px;
+            margin: -40px -60px 30px -60px;
+            background: linear-gradient(145deg, #1a0f0a 0%, #2d1a12 100%);
+            color: #f2e3d0;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            overflow: hidden;
+            min-height: 580px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(180, 120, 70, 0.15) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 60%, rgba(200, 150, 80, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .cover-page .ornament-top {
+            font-size: 2.4rem;
+            letter-spacing: 12px;
+            color: #b8946a;
+            opacity: 0.5;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+        .cover-page .title-main {
+            font-size: 3.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            line-height: 1.15;
+            color: #f2e3d0;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+            font-family: 'Times New Roman', serif;
+            margin-bottom: 8px;
+        }
+        .cover-page .title-sub {
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            color: #cfb595;
+            font-style: italic;
+            border-top: 1px solid rgba(207, 181, 149, 0.3);
+            border-bottom: 1px solid rgba(207, 181, 149, 0.3);
+            padding: 12px 0;
+            display: inline-block;
+            margin-top: 6px;
+        }
+        .cover-page .author {
+            margin-top: 40px;
+            font-size: 1.6rem;
+            letter-spacing: 4px;
+            color: #cfb595;
+            font-weight: 300;
+        }
+        .cover-page .tagline {
+            margin-top: 28px;
+            font-size: 1rem;
+            font-style: italic;
+            color: #b8946a;
+            max-width: 400px;
+            line-height: 1.6;
+            border-top: 1px solid rgba(207, 181, 149, 0.15);
+            padding-top: 22px;
+        }
+        .cover-page .year {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: #7a6452;
+        }
+
+        /* bagian dalam */
+        .section-title {
+            text-align: center;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            letter-spacing: 1px;
+            color: #2d1a12;
+            font-family: 'Times New Roman', serif;
+        }
+        .sub-section {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #5a4032;
+            margin-top: -10px;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+        .page-number {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #9a8a7a;
+            margin-top: 30px;
+            padding-top: 16px;
+            border-top: 1px solid #ede6dc;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+
+        /* teks novel */
+        .novel-text {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            text-align: justify;
+            color: #1f1a16;
+            hyphens: auto;
+        }
+        .novel-text p {
+            margin-bottom: 1em;
+            text-indent: 1.8em;
+        }
+        .novel-text p.no-indent {
+            text-indent: 0;
+        }
+        .novel-text h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 1.8em 0 0.6em;
+            text-align: center;
+            font-family: 'Times New Roman', serif;
+            color: #2d1a12;
+            text-indent: 0;
+        }
+        .novel-text h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.4em 0 0.5em;
+            font-family: 'Times New Roman', serif;
+            color: #3d2a1e;
+            text-indent: 0;
+        }
+        .novel-text .chapter-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 2.2em 0 0.8em;
+            letter-spacing: 1px;
+            color: #2d1a12;
+            font-family: 'Times New Roman', serif;
+            text-indent: 0;
+        }
+        .novel-text .chapter-sub {
+            text-align: center;
+            font-style: italic;
+            color: #6a5040;
+            margin-top: -0.3em;
+            margin-bottom: 1.8em;
+            font-size: 1rem;
+            text-indent: 0;
+        }
+        .novel-text .epilog-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 2.2em 0 0.8em;
+            letter-spacing: 1px;
+            color: #2d1a12;
+            font-family: 'Times New Roman', serif;
+            text-indent: 0;
+        }
+        .novel-text .epilog-sub {
+            text-align: center;
+            font-style: italic;
+            color: #6a5040;
+            margin-top: -0.3em;
+            margin-bottom: 1.8em;
+            font-size: 1rem;
+            text-indent: 0;
+        }
+        .novel-text .the-end {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin: 3em 0 1.2em;
+            letter-spacing: 4px;
+            color: #5a4032;
+            text-indent: 0;
+        }
+
+        /* responsive */
+        @media (max-width: 650px) {
+            .book-container {
+                padding: 20px 24px 30px;
+            }
+            .cover-page {
+                margin: -20px -24px 20px -24px;
+                padding: 40px 20px 30px;
+                min-height: 420px;
+            }
+            .cover-page .title-main {
+                font-size: 2.6rem;
+            }
+            .cover-page .title-sub {
+                font-size: 1.4rem;
+            }
+            .cover-page .author {
+                font-size: 1.2rem;
+            }
+            .novel-text {
+                font-size: 11.5pt;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .book-container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 30px 40px 40px;
+                border-radius: 0;
+            }
+            .cover-page {
+                margin: -30px -40px 30px -40px;
+                border-radius: 0;
+                min-height: 500px;
+            }
+            .page-number {
+                margin-top: 20px;
+                padding-top: 10px;
+            }
+            .novel-text {
+                font-size: 12pt;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="book-container" id="book">
+
+    <!-- COVER - full page, no page number -->
+<div class="cover-page">
+    <img src="cover.jpg" alt="Gap Year di Alam Gaib - Warung Bu Jum" style="width:100%; height:auto; display:block;">
+</div>
+
+    <!-- Halaman Depan (sinopsis, daftar isi, dll) -->
+    <div class="section-title">GAP YEAR DI ALAM GAIB</div>
+    <div class="sub-section">Novel Urban Fantasy Komedi Mitologi Nusantara</div>
+
+    <div class="novel-text" style="margin-top: 1.2rem;">
+        <p class="no-indent"><strong>Penerbit:</strong> Zeethoven &nbsp;|&nbsp; <strong>Platform:</strong> Lynk.ID &nbsp;|&nbsp; <strong>Genre:</strong> Urban Fantasy, Komedi, Mitologi Nusantara &nbsp;|&nbsp; <strong>Target:</strong> Remaja &amp; Dewasa Muda &nbsp;|&nbsp; <strong>Tahun Terbit:</strong> 2026</p>
+        <p class="no-indent" style="font-size:0.9rem; color:#4a3a2e; margin-top: 0.6rem;">Novel ini adalah karya fiksi. Nama, karakter, tempat, dan kejadian adalah hasil imajinasi penulis. Segala kemiripan dengan kejadian nyata hanyalah kebetulan semata. Dilarang memperbanyak atau menyebarluaskan tanpa izin tertulis dari penulis.</p>
+        <hr style="border: 0; border-top: 1px solid #ddd6cc; margin: 1.6rem 0;">
+
+        <p class="no-indent" style="font-size:0.95rem;"><strong>© 2026 Zeethoven</strong> — Hak cipta dilindungi undang-undang.</p>
+        <p class="no-indent" style="font-size:0.9rem; color:#4a3a2e;">Dilarang keras memperbanyak, menyebarluaskan, atau memindahtangankan sebagian maupun seluruh isi buku ini dalam bentuk apa pun — elektronik, fotokopi, rekaman, maupun unggahan ulang — tanpa izin tertulis dari penulis.</p>
+        <p class="no-indent" style="font-size:0.9rem; color:#4a3a2e; margin-top:0.4rem;">Karya ini adalah fiksi. Nama, karakter, tempat, dan kejadian merupakan hasil imajinasi penulis atau digunakan secara fiktif. Kemiripan dengan orang, makhluk, maupun kejadian nyata, bila ada, hanyalah kebetulan semata.</p>
+        <p class="no-indent" style="font-size:0.9rem; color:#4a3a2e;">Edisi pertama: Agustus 2026 &nbsp;·&nbsp; Diterbitkan secara independen melalui Lynk.ID</p>
+        <p class="no-indent" style="font-size:0.9rem; color:#4a3a2e;">Kontak: +62 831 6439 2936</p>
+        <p class="no-indent" style="font-size:0.9rem; font-style:italic; color:#5a4032; margin-top:0.4rem;">Tidak ada kuntilanak, tuyul, maupun genderuwo yang dilukai selama penulisan buku ini.</p>
+
+        <h3 style="margin-top:2rem;">DAFTAR ISI</h3>
+        <p class="no-indent" style="font-family: 'Georgia', serif; line-height:1.8;">
+            Bab 1 — Warisan yang Enggak Pernah Kuminta<br>
+            Bab 2 — Hari Pertama Kerja yang Enggak Ada di LinkedIn<br>
+            Bab 3 — Antrean Panjang, Masalah Lebih Panjang<br>
+            Bab 4 — Rapat Darurat (yang Sayangnya Beneran Ada)<br>
+            Bab 5 — Semua Berantakan, Termasuk Perasaanku<br>
+            Bab 6 — Warung Buka Lagi (dengan Aturan Baru)<br>
+            Epilog — Tiga Bulan Kemudian
+        </p>
+
+        <h3 style="margin-top:2.2rem;">SINOPSIS</h3>
+        <p>Rani Kusuma Wardani, 24 tahun, fresh graduate Ekonomi, sudah delapan bulan jadi pengangguran. CV ditolak 47 perusahaan, saldo rekening makin tipis, dan satu-satunya yang bisa ia banggakan adalah kemampuannya bertahan hidup pakai mie instan. Hidupnya sudah cukup runyam sebelum akhirnya neneknya meninggal dan mewariskan satu-satunya harta: sebuah warung kecil bernama "Warung Bu Jum" beserta tumpukan utang 44 juta.</p>
+        <p>Niat Rani cuma satu: jual warung itu secepatnya, lunasi utang, dan cari kerja normal. Simpel. Tapi rencana itu hancur begitu ia membuka pintu gudang belakang warung selepas maghrib. Bukannya gudang berdebu, Rani malah menemukan lorong panjang dengan obor biru—dan di ujungnya, sebuah ruangan penuh loket kayu dengan antrean panjang. Kuntilanak yang nangis karena pohonnya terancam ditebang. Tuyul yang demo minta upah minimum. Genderuwo yang curhat soal hubungan jarak jauh. Dan semua menatap Rani dengan harapan yang sama: pemilik baru.</p>
+        <p>Dibantu Baskara, penjaga portal yang dingin, sarkastik, tapi entah kenapa selalu bikin jantung Rani berdebar aneh, serta Mbah Kromo si tuyul sesepuh yang doyan minta uang receh—Rani harus belajar cepat mengurus administrasi alam gaib. Surat sakti, cap mistis, materai daun kelor, dan formulir pengaduan yang lebih tebal dari skripsi. Semua harus dikuasai sementara ancaman nyata mendekat: proyek mal raksasa yang siap menggusur seluruh portal gaib di wilayahnya.</p>
+        <p>"<em>Gap Year di Alam Gaib</em>" adalah kisah tentang menemukan tujuan hidup di tempat yang paling tidak terduga—di balik pintu warung kecil, di antara antrean makhluk gaib, dan di samping seseorang yang menyebabkan namun diam-diam menjadi alasan untuk bertahan.</p>
+        <p style="font-style:italic;">Kalau lo pikir hidup lo absurd, coba dulu jadi customer service alam gaib.</p>
+    </div>
+
+    <div class="page-number">i</div>
+
+    <!-- ================= BAB 1 ================= -->
+    <div class="novel-text">
+        <div class="chapter-title">BAB 1 — Warisan yang Enggak Pernah Kuminta</div>
+
+        <p>Gue ngak pernah minta jadi pewaris kerajaan.</p>
+        <p>Apalagi kerajaan yang isinya tuyul ngutang, kuntilanak ngamuk karena pohon, dan genderuwo yang ternyata lebih penakut daripada gue waktu liat tagihan kartu kredit.</p>
+        <p>Tapi kayaknya semesta memang punya selera humor yang kejam. Karena semua berawal dari telepon notaris itu.</p>
+        <p>"Halo, Mbak Rani? Selamat siang. Saya Budi Santoso dari Kantor Notaris Santoso &amp; Rekan. Mohon maaf sebelumnya, kami ingin menyampaikan turut berduka cita atas wafatnya Ibu Juminah, nenek Anda."</p>
+        <p>Gue diam. Hp nempel di telinga. Di seberang sana, suara klakson dan teriakan tukang ojek online yang lagi ribut soal orderan fiktif.</p>
+        <p>"Nenek saya... Bu Jum?" Suara gue lebih mirip orang kehabisan napas daripada respons normal. "Meninggal? Kapan?"</p>
+        <p>"Tiga hari yang lalu, Mbak. Pemakaman sudah dilaksanakan oleh pihak RT setempat. Kami baru bisa menghubungi Anda hari ini karena ada urusan administrasi yang perlu diselesaikan—mengenai warisan."</p>
+        <p>Warisan. Satu kata itu langsung bikin otak gue travel dari dunia pengangguran bermartabat ke dunia "what if gue tiba-tiba kaya dan bisa bayar utang".</p>
+        <p>"Ibu Juminah meninggalkan satu unit bangunan warung lengkap dengan tanahnya di Jalan Kenanga 14, serta beberapa aset lain yang akan kami jelaskan nanti. Anda adalah satu-satunya ahli waris yang tercatat."</p>
+        <p>Satu-satunya ahli waris. Gue tau ini seharusnya momen sedih. Nenek gue meninggal, dan gue bahkan nggak tau dia sakit apa. Tapi realitanya, gue cuma bisa mikir: "Bangunan warung. Tanah. Gue bisa jual."</p>
+
+        <p>Karena jujur aja, hidup gue delapan bulan terakhir ini cuma kumpulan template penolakan lamaran kerja, utang ke temen yang nominalnya udah bikin malu, dan kebiasaan baru ngecek Dompet Digital setiap jam dengan harapan saldonya tiba-tiba beranak.</p>
+        <p>"Nanti sore saya ke kantor Bapak," gue bilang, lebih semangat daripada nada duka yang seharusnya.</p>
+        <p>"Nanti sore juga ada sesi pembacaan surat wasiat dan penyerahan dokumen, Mbak."</p>
+        <p>Tutup telepon. Gue tatap langit-langit kos-kosan yang ada bercak kuning bekas bocor. Maafin gue, Bu Jum. Gue tau gue bukan cucu yang baik—dua tahun terakhir cuma sekali jenguk, itupun karena disuruh Ibu sebelum Ibu meninggal. Tapi gue janji, gue bakal beresin semuanya dengan baik.</p>
+        <p>Jual warung. Lunasi utang. Dapet kerja normal. Move on. Simple kan? Oh, manisnya delusi anak manusia.</p>
+
+        <p>Kantor Notaris Santoso &amp; Rekan bentukannya lebih mirip ruko setengah mati daripada kantor profesional. Plangnya udah kusam, cat dindingnya ngelupas dikit-dikit, tapi di dalamnya AC-nya dingin banget kayak lagi ngerayain ultah ke-17.</p>
+        <p>Pak Budi Santoso—seorang bapak-bapak berkacamata tebal yang mukanya sangat notaris banget—menyambut gue dengan senyum standar penuh empati versi cetakan.</p>
+        <p>"Silakan duduk, Mbak Rani."</p>
+        <p>Gue duduk di kursi rotan yang bunyinya krek-krek-krek setiap gue gerak. Di depannya, tumpukan berkas udah rapi kayak nunggu dieksekusi.</p>
+        <p>"Ini dokumen kepemilikan Warung Bu Jum. Sertifikat tanah, IMB, dan beberapa surat lainnya." Dia dorong map coklat tebal ke arah gue. "Silakan diperiksa."</p>
+        <p>Gue buka map itu. Halaman pertama: sertifikat tanah. Nama pemilik: Juminah binti Kromo Diharjo. Luas tanah: 120 meter. Status: Hak Milik. Jantung gue berdebar kencang. 120 meter di daerah yang cukup strategis? Ini lumayan.</p>
+        <p>"Kalau dijual, kira-kira harganya berapa ya, Pak?" tanya gue sok casual.</p>
+        <p>Pak Budi menggeleng pelan. "Maaf, Mbak, tapi saya sarankan jangan buru-buru. Ada beberapa hal yang perlu Mbak ketahui dulu."</p>
+        <p>Dia ambil dokumen lain. Kali ini lebih tebal. "Ini catatan keuangan warung. Omzet tahun terakhir sekitar delapan belas juta per bulan, tapi..."</p>
+        <p>Nggak mungkin. Warung kecil gitu omzetnya delapan belas juta? "...ada beberapa kewajiban yang masih berjalan."</p>
+        <p>Gue liat halaman berikutnya. Angka-angkanya bikin mata gue berkedut. "Utang ke supplier sembako: dua belas juta. Utang renovasi atap tahun lalu: delapan juta. Cicilan ke bank: masih dua puluh empat juta. Belum termasuk bunga keterlambatan."</p>
+        <p>Gue tutup map-nya. "Jadi... gue mewarisi utang?"</p>
+        <p>"Secara teknis, Mbak mewarisi aset beserta kewajibannya. Total kewajiban sekitar empat puluh empat juta. Tapi dengan omzet warung yang cukup stabil, saya rasa—"</p>
+        <p>"Pak," gue potong. "Saya lulusan ekonomi. Saya ngerti cara baca laporan keuangan. Warung ini sebenarnya merugi. Omzet delapan belas juta itu omzet kotor, belum dipotong biaya operasional, harga pokok, dan bunga utang. Setelah dipotong semua, net profit-nya... apa ada?"</p>
+        <p>Pak Budi diam sesaat. Jari-jarinya mainin pulpen. "Sekitar minus satu koma dua juta per bulan dalam tiga bulan terakhir."</p>
+        <p>Gue ketawa miris. Bayangan gue tentang jual warung, lunasin utang, hidup bahagia langsung menguap kayak embun kena matahari. Gue bahkan nggak bisa jual warung ini sebelum ngelunasin utang-utangnya—karena bank megang sertifikat sebagai jaminan.</p>
+        <p>"Ada lagi yang perlu saya tau?" tanya gue dengan nada pasrah.</p>
+        <p>Pak Budi buka laci mejanya. Keluarin amplop coklat kecil yang disegel. "Bu Juminah menitipkan ini khusus untuk Anda. Katanya, hanya cucunya yang boleh buka. Isinya... bukan urusan saya."</p>
+        <p>Gue terima amplop itu. Ringan. Isinya mungkin cuma selembar kertas. Tapi perasaan gue tiba-tiba nggak enak.</p>
+        <p>"Satu lagi, Mbak."</p>
+        <p>"Apa?"</p>
+        <p>Pak Budi memandang gue dengan tatapan yang... aneh. Kayak dia tau sesuatu tapi nggak bisa bilang. "Warung itu buka dari jam enam pagi sampai jam lima sore. Itu aturannya. Tapi setelah maghrib... saya sarankan Mbak jangan ke sana dulu. Paling tidak sebelum baca surat dari Bu Jum."</p>
+        <p>Gue ngerutin dahi. "Kenapa?"</p>
+        <p>"Dulu waktu saya urus sertifikat tanahnya, Bu Juminah cuma bilang satu hal: 'Warung ini bukan tempat sembarangan. Kalau cucu saya belum siap, jangan biarkan dia ke sana waktu malam.'" Pak Budi mengangkat bahu. "Saya tidak bertanya lebih jauh."</p>
+        <p>Gue masukkan amplop coklat kecil itu ke dalam tas. "Saya nggak percaya begituan, Pak."</p>
+        <p>"Saya juga awalnya tidak percaya, Mbak." Pak Budi merapikan berkas di depannya, menghindari kontak mata. "Tapi setelah tiga kali mencoba mengukur tanah itu malam-malam, tim surveyor saya selalu pulang dengan cerita yang sama. Katanya mereka tersesat padahal cuma di lahan 120 meter."</p>
+        <p>Gue berdiri. Otak rasional gue langsung nyari penjelasan logis. Mungkin cuma sugesti. Mungkin emang tanahnya banyak pohon jadi gampang nyasar.</p>
+        <p>"Saya permisi dulu, Pak. Terima kasih informasinya."</p>
+        <p>"Mbak Rani." Gue berhenti di depan pintu. "Selamat datang di keluarga Warung Bu Jum."</p>
+        <p>Gue nggak ngerti kenapa kalimat itu kedengarannya lebih kayak peringatan daripada ucapan selamat.</p>
+
+        <p>Malam itu, gue duduk di kamar kos, natap amplop coklat dari Bu Jum. Tanggal 14 Juli. Udara malam panas lengket, kipas angin cuma muterin hawa males, dan suara tetangga lagi karaokean dangdut koplo dari speaker Bluetooth yang kualitasnya setara teriakan dari alam kubur.</p>
+        <p>Gue sobek amplopnya. Isinya cuma selembar kertas kuning. Tulisan tangan. Hurufnya rapi banget, gaya orang tua yang pernah sekolah sekretaris jaman dulu.</p>
+        <p style="font-style:italic; margin-left:1.2rem;">Rani, cucuku. Kalau kamu baca surat ini, berarti Mbah udah nggak ada. Maafin Mbah ya, Ning. Mbah ninggalin banyak utang buat kamu. Tapi Mbah juga ninggalin sesuatu yang lebih berharga—walaupun kamu mungkin belum ngerti sekarang.</p>
+        <p style="font-style:italic; margin-left:1.2rem;">Warung Mbah bukan warung biasa. Di belakang warung, ada pintu gudang. Jangan dibuka sebelum maghrib. Jangan dibuka sebelum kamu siap. Tapi kalau kamu buka setelah maghrib... kamu bakal nemuin apa yang Mbah jaga selama 47 tahun.</p>
+        <p style="font-style:italic; margin-left:1.2rem;">Kamu pewarisnya sekarang. Baskara bakal bantu jelasin. Dia agak nyebelin, tapi bisa diandelin. Jangan takut, dia nggak bakal gigit.</p>
+        <p style="font-style:italic; margin-left:1.2rem;">Mbah titip, rawat warung ini. Bukan buat Mbah. Tapi buat kamu sendiri. Mbah sayang kamu, Ning.</p>
+        <p style="font-style:italic; margin-left:1.2rem;">- Mbah Jum</p>
+
+        <p>Gue baca ulang tiga kali. Otak gue nyoba nyambungin kata "gudang" dengan "apa yang Mbah jaga" dan "pewaris". Heritage. Pasti ini soal heritage. Mungkin gudang itu isinya barang antik. Atau resep rahasia. Atau... apa lah yang bisa bikin hidup gue lebih baik.</p>
+        <p>"Mbah titip, rawat warung ini. Bukan buat Mbah. Tapi buat kamu sendiri."</p>
+        <p>Gue lipat suratnya. Hembuskan napas panjang. Kalimat terakhir itu yang bikin gue nggak bisa tidur. Karena Bu Jum—yang dua tahun terakhir cuma gue jenguk sekali—masih mikirin gue. Masih nyiapin sesuatu buat gue. Padahal gue bahkan nggak dateng ke pemakamannya. Tahu dari notaris. Nggak dikabari siapa-siapa. Nggak ada keluarga lain.</p>
+        <p>Gue hapus air mata yang tiba-tiba aja muncul. Bukan. Ini cuma karena kipas anginnya bikin mata kering.</p>
+        <p>Besok. Besok gue ke warung itu. Siang hari. Jauh sebelum maghrib. Gue cuma mau liat kondisinya dulu. Nggak lebih.</p>
+
+        <p>Warung Bu Jum lebih kecil dari yang gue inget. Atau mungkin gue aja yang terakhir ke sini masih umur lima belas tahun, jadi semua keliatan lebih gede. Bangunannya klasik: dinding bata yang sebagian dikeramik motif bunga-bunga jadul, atap seng, jendela kayu yang catnya udah ngelupas, dan papan nama "Warung Bu Jum" yang huruf "J"-nya miring.</p>
+        <p>Di depannya, beberapa emak-emak duduk di bangku panjang, nungguin pesanan nasi uduk atau gorengan. Bau minyak goreng bercampur bumbu kuning langsung nyerbu hidung gue begitu parkir motor di depan.</p>
+        <p>"Eh, itu cucunya Bu Jum ya?" salah satu emak-emak bisik. "Mirip banget. Yang dulu sering main pas kecil." "Mbak Rani ya?"</p>
+        <p>Gue maksa senyum. "Iya, Bu. Mau liat-liat warung dulu."</p>
+        <p>"Oh iya iya. Turut berduka ya, Mbak. Bu Jum itu orang baik."</p>
+        <p>Gue cuma bisa ngangguk sambil buru-buru masuk ke dalem. Warungnya ramai cukup. Ada tiga meja panjang, semuanya terisi. Seorang ibu setengah baya mondar-mandir ngelayani pelanggan. Kayaknya Bu RT yang dititipin jagain.</p>
+        <p>"Mbak Rani?" Ibu itu nyamperin gue. "Saya Sunarti, tetangga Bu Jum. Sementara saya yang bantu jagain warung siang-siang. Silakan liat-liat dulu. Nanti kalau ada yang mau ditanyakan, bilang aja."</p>
+        <p>"Makasih, Bu."</p>
+        <p>Gue kelilingin warung itu. Bagian depan cukup rapi. Dapur kecil di belakang juga masih berfungsi dengan baik. Tapi mata gue terus nyari satu hal: pintu gudang.</p>
+        <p>Di ujung dapur, ada pintu kayu yang ditutup. Ada gemboknya. Gemboknya... nggak dikunci. Cuma digantung aja.</p>
+        <p>"Mbak, itu ruangan apa ya?" tanya gue sambil nunjuk.</p>
+        <p>Bu Sunarti nengok. Ekspresinya berubah sedikit. "Oh, itu gudang. Kata Bu Jum, jangan dibuka sembarangan. Cuma Bu Jum yang punya kuncinya." Dia nunjuk gembok yang menggantung. "Itu gemboknya aja cuma pajangan. Tapi anehnya, pintunya nggak bisa dibuka."</p>
+        <p>"Maksudnya?"</p>
+        <p>"Saya udah coba dorong. Berat banget, kayak ada yang nahan dari dalem. Padahal kan cuma gudang biasa."</p>
+        <p>Gue tatap pintu itu. Pintu kayu polos. Gagangnya besi biasa. Cat coklatnya udah ngelupas di beberapa bagian. Tapi ada sesuatu yang bikin bulu kuduk gue berdiri. Bukan karena serem. Tapi karena pintu itu... nungguin gue.</p>
+        <p>"Nanti saya coba nanti malam," gue bilang tanpa mikir.</p>
+        <p>Bu Sunarti langsung geleng. "Waduh, Mbak. Malam-malam di sini tuh... gimana ya..."</p>
+        <p>"Kenapa, Bu?"</p>
+        <p>"Denger-denger, warung ini kalo malem suka ada suara-suara. Bukan suara tikus. Lebih kayak... orang ngantri." Dia tertawa canggung. "Ya gitudah. Katanya sih gitu. Saya juga nggak tau pastinya."</p>
+        <p>Gue inget kata-kata Pak Notaris. Setelah maghrib, saya sarankan Mbak jangan ke sana dulu. Gue inget surat Bu Jum. Jangan dibuka sebelum maghrib. Tapi kalau kamu buka setelah maghrib, kamu bakal nemuin apa yang Mbah jaga.</p>
+        <p>Rasa penasaran gue lebih gede daripada rasa takut. Atau mungkin gue cuma pengangguran stress yang nyari distraksi dari kenyataan bahwa CV gue udah ditolak 47 perusahaan.</p>
+        <p>"Bu, saya bakal balik nanti sore. Bu Sunarti boleh pulang jam lima kayak biasa. Biar saya yang beresin."</p>
+        <p>"Sendirian? Nggak takut, Mbak?"</p>
+        <p>Gue ketawa kecil. "Saya udah delapan bulan nganggur, Bu. Takut saya udah habis buat liat rekening kosong tiap pagi."</p>
+
+        <p>Maghrib turun pelan-pelan. Gue duduk sendirian di bangku depan warung, ngeliatin jalanan yang mulai sepi. Suara adzan maghrib sayup-sayup dari masjid ujung gang bercampur sama suara jangkrik yang mulai rame. Langit masih setengah oranye di ujung barat.</p>
+        <p>Bau sisa masakan siang masih nempel di udara. Minyak jelantah, bawang goreng, sambal terasi. Wangi yang biasanya bikin laper sekarang bikin gue sedikit mual—campuran nervous dan energi aneh yang gue nggak bisa jelasin.</p>
+        <p>Gue berdiri. Masuk ke dalam. Nyalakan lampu.</p>
+        <p>Klik. Lampu neon depan nyala normal. Tapi begitu gue injak dapur, lampunya nggak mau nyala. Mati.</p>
+        <p>"Hening." Gue nyalain senter HP. Cahaya putihnya nyorot ke pintu gudang yang masih diem di sana, sama persis kayak tadi siang. Gembok masih menggantung. Nggak dikunci.</p>
+        <p>Gue mendekat. Dua langkah. Tiga langkah. Dan gue bisa rasain sesuatu. Udara di sekitar pintu itu lebih dingin. Bukan dingin AC, tapi dingin yang bikin kulit merinding halus. Kayak berdiri di depan kulkas yang pintunya kebuka.</p>
+        <p>"Oke. Rasional. Pasti cuma ventilasi di dalemnya kebuka." Gue raih gagang pintu. Dorong. Nggak bergerak.</p>
+        <p>Gue dorong lagi, lebih keras. Nggak bergerak juga. Kayak ada tembok di balik pintu.</p>
+        <p>"Cuma gudang biasa, katanya. Cuma gudang—" Dan tepat ketika gue ngomel sendiri, HP gue bunyi. Notifikasi. Jam 18:47 WIB. Azan maghrib udah selesai.</p>
+        <p>Gue tatap pintu itu lagi. Tanpa mikir, gue raih gagangnya—pintunya kebuka. Ringan banget. Kayak nggak pernah ada yang nahan dari tadi.</p>
+        <p>"Apa..." Di depan gue bukan gudang. Lorong panjang. Dindingnya batu bata kuno, retak di beberapa bagian tapi kokoh. Di sepanjang dinding ada obor—iya, obor beneran, bukan lampu LED—yang nyala berjajar rapi, apinya biru kehijauan. Lantainya tanah padat yang dingin. Dan di ujung lorong, ada cahaya yang lebih terang. Suara-suara sayup. Bukan suara serem. Lebih kayak... suara orang ngomel-ngomel sambil ngisi formulir.</p>
+        <p>Gue nengok ke belakang. Pintu masih kebuka. Di luar sana, dapur warung masih sama. Bau minyak goreng masih nyisa. Realita normal masih nungguin. Tapi kaki gue melangkah maju. Gue harus tau. Bu Jum ninggalin ini buat gue. Gue harus tau.</p>
+        <p>Langkah gue gema di lorong. Obor-obor itu apinya nggak panas. Begitu gue lewat, apinya sedikit berkedip, kayak ngakuin kehadiran gue. Lorongnya nggak panjang. Mungkin dua puluh meter. Tapi rasanya kayak gue jalan ke dunia lain. Karena emang iya.</p>
+
+        <p>Ruangan di ujung lorong itu luas. Dan isinya... loket. Barisan loket kayu. Kayak kantor kelurahan jaman dulu. Dengan papan nama di atasnya: "LOKET PENGADUAN", "LOKET PERIZINAN", "LOKET SERTIFIKASI GAIB". Formulir menumpuk di meja. Antrean makhluk—Makhluk. Gue harus bilang "makhluk" karena mereka bukan manusia.</p>
+        <p>Di depan loket pertama, ada sesosok perempuan berpakaian putih panjang, rambutnya nutupin muka, tapi di tangannya dia megang map berisi formulir. Di belakangnya ada anak kecil botak yang kulitnya... biru pucat? Dia lagi itung-itungan uang receh di tangan. Di sudut ruangan, makhluk besar berbulu—genderuwo?—duduk sambil mepet-mepet dinding, mukanya lebih ketakutan daripada gue.</p>
+        <p>"LOKET TUTUP JAM SETENGAH LIMA SUBUH!" teriak seseorang dari balik loket. Suara cowok. Nada sebal. "Antrean hari ini udah penuh. Yang belum ambil nomor, balik lagi besok!"</p>
+        <p>Gue masih berdiri di mulut lorong. Mulut gue terbuka. Kaki gue nggak bisa gerak. "Ini... ini..."</p>
+        <p>"CUCU BU JUM!" Semua kepala—termasuk yang rambutnya nutupin muka—noleh ke arah gue.</p>
+        <p>Yang teriak tadi adalah si anak botak biru. Dia sekarang udah berdiri di depan gue, mukanya cuma setinggi pinggang gue. Matanya bulat. Pipinya tembem. Tapi senyumnya... senyumnya bikin gue pengen ngasih receh entah kenapa.</p>
+        <p>"Mbah Kromo! Tuyul paling senior! Siap melayani pewaris baru!" Dia nyodorin tangan, telapaknya kebuka ke atas. "Uang receh dulu, Ning. Buat perkenalan."</p>
+        <p>Gue refleks ngerogoh kantong. Ngasih receh seribuan. Dia terima dengan mata berbinar. "Wah, murah hati! Cucu Bu Jum beda level! Siap, aku suka!"</p>
+        <p>"Siapa... apa..."</p>
+        <p>"Rani Kusuma Wardani." Suara cowok. Dalam. Dingin. Dari arah loket. Gue toleh.</p>
+        <p>Cowok itu berdiri di belakang meja loket pengaduan. Tingginya mungkin 180-an. Rambut hitam berantakan. Kaos item polos. Mata... matanya tajam banget, warna coklat gelap yang kontras sama kulitnya yang lebih terang. Di dahinya ada semacam tanda lahir? Atau tato? Bentuknya kayak bulan sabit kecil.</p>
+        <p>"Saya Baskara Anggara Jati," katanya datar, sambil ngeluarin map tebal dari laci. "Penjaga portal. Pewaris ikatan generasi ketiga. Dan mulai malam ini..." Dia lempar map itu ke depan gue. "...bos saya."</p>
+        <p>Gue tangkap map itu. Berat. "Apa maksudnya ini semua?"</p>
+        <p>"Ini." Baskara buka tangan lebar. "Loket Pengaduan Alam Gaib Rayon Kecamatan. Warisan nenekmu. Selamat datang di kerajaan yang nggak kamu minta."</p>
+        <p>"Gue... gue cuma mau jual warung!"</p>
+        <p>Baskara ketawa. Singkat. Tanpa humor. "Coba aja. Tapi setiap pemilik tanah ini terikat Perjanjian Leluhur. Warung ini ada di atas tanah pusaka. Tanah pusaka nggak bisa dijual tanpa persetujuan semua makhluk yang terdaftar di sini." Dia nunjuk tumpukan map. "Dan percaya deh, mereka nggak bakal setuju."</p>
+        <p>Gue tatap map di tangan gue. Gue buka halaman pertama. Daftar nama. Ratusan. Dengan kolom status: "AKTIF", "MENUNGGU", "SENGKETA".</p>
+        <p>"Kamu nyuruh gue ngurusin... keluhan makhluk halus?"</p>
+        <p>"Bukan nyuruh. Mewarisi. Bedanya, kalau disuruh, kamu bisa nolak. Kalau mewarisi..." Baskara melangkah mendekat. "...kamu terikat."</p>
+        <p>"Gue nggak minta diikat!"</p>
+        <p>"Nenekmu juga nggak minta jadi penjaga 47 tahun lalu. Tapi dia bertahan." Mata Baskara menatap gue lurus. Ada sesuatu di sana. Bukan ancaman. Lebih kayak... penasaran. "Pertanyaannya: kamu bisa nggak?"</p>
+        <p>Gue nggak bisa jawab. Dan sebelum gue sempat mikir lebih jauh, suara pintu kebuka keras dari belakang.</p>
+        <p>"BASKARA!" Semua makhluk langsung minggir. Genderuwo di pojokan makin mepet ke dinding, hampir nyatu sama bata. Si anak botak—Mbah Kromo—langsung sembunyi di belakang kaki gue. "Itu suara..." bisiknya. "Bu Marni."</p>
+        <p>Sosok putih melayang masuk. Rambut panjang nutupin muka. Angin dingin tiba-tiba bikin ruangan menggigil. Tapi yang paling bikin gue merinding adalah suaranya. Nggak kayak hantu di film. Lebih kayak emak-emak yang udah kesel banget.</p>
+        <p>"Aku nggak terima! Pohon kenari di depan rumahku mau ditebang sama kontraktor proyek mal! Itu pohon tempatku tinggal! Aku nggak bakal pergi sebelum masalah ini selesai!"</p>
+        <p>Dia berhenti tepat di depan gue. Dan untuk pertama kalinya, rambutnya tersibak. Mukanya pucat, tapi matanya bengkak kayak abis nangis. "Kamu pemilik baru?" tanyanya, suaranya bergetar antara marah dan putus asa. "Kamu bisa bantu aku, kan? Aku nggak punya tempat lain. Kalau pohon itu ditebang, aku... aku bakal hilang."</p>
+        <p>Gue menatap Baskara, minta bantuan. Dia cuma lipat tangan. "Klien pertama, Bos. Silakan ditangani."</p>
+        <p>"GUE BAHKAN NGGAK TAU CARA NGISI FORMULIRNYA!"</p>
+        <p>"BELAJAR."</p>
+        <p>Dan di sudut ruangan, Mbah Kromo kembali menyodorin telapak tangan, kali ini ke arah Bu Marni. "Uang receh dulu, Bu. Biar urusannya lancar."</p>
+        <p>Bu Marni nangis. Gue pengen ikutan nangis. Dan di luar, suara buldoser proyek mal Grand Kencana mulai meraung-raung, makin mendekat ke pohon kenari terakhir di kawasan itu.</p>
+
+    </div>
+
+    <div class="page-number">1</div>
+
+    <!-- ================= BAB 2 ================= -->
+    <div class="novel-text">
+        <div class="chapter-title">BAB 2 — Hari Pertama Kerja yang Enggak Ada di LinkedIn</div>
+
+        <p>Gue nggak tidur semalaman. Bukan karena takut. Bukan karena shock. Tapi karena otak gue sibuk nyusun strategi kabur yang paling masuk akal.</p>
+        <p>Jam setengah enam pagi, gue masih rebahan di kamar kos, natap langit-langit sambil bikin daftar mental:</p>
+        <p>Plan A: Jual warung ke kontraktor proyek mal. Mereka pasti butuh lahan. Gue dapet duit, mereka dapet tanah, semua senang. Kecuali makhluk-makhluk gaib yang bakal kehilangan portal—tapi itu bukan masalah gue, kan?</p>
+        <p>Plan B: Kalau nggak bisa dijual, gue tutup permanen. Warungnya gue kunci, gue cabut ke luar kota, cari kerja beneran. Biarin itu loket ngurus dirinya sendiri.</p>
+        <p>Plan C: Pura-pura gila. "Oh, loket pengaduan alam gaib? Saya nggak tahu apa-apa, Pak. Mungkin Bapak salah orang." Plan C kayaknya paling realistis.</p>
+        <p>Gue bangkit, mandi, dan siap-siap buat hunting kerja—sesuatu yang udah jadi rutinitas delapan bulan terakhir. Hari ini ada job fair di mall daerah selatan. Gue udah siapin lima lembar CV, baju kemeja paling rapi, dan senyum profesional yang udah terlatih untuk menyembunyikan keputusasaan.</p>
+        <p>Tapi begitu gue melangkah keluar kos... Gubrak. Gue kesandung batu. Satu-satunya batu di trotoar yang biasanya mulus. Gue jatuh, lutut lecet, CV berhamburan.</p>
+        <p>"Serius?"</p>
+        <p>Gue beresin CV satu-satu sambil nahan sakit. Dua lembar kena lumpur. Sisa tiga. Masih cukup. Lanjut jalan. Lewat depan warung nasi uduk—dan tiba-tiba ada motor lewat kencang, nyipratin air got ke baju gue. Kemeja rapi gue sekarang aromanya got dan motifnya abstrak.</p>
+        <p>"SIAL!"</p>
+        <p>Balik ke kos, ganti baju. Masih ada kemeja cadangan. Jalan lagi. Kali ini gue hati-hati banget. Nggak ada batu, nggak ada genangan air, semuanya aman. Sampai di halte busway, gue nunggu dengan sabar. Lima menit. Sepuluh menit. Lima belas menit. Busnya nggak dateng-dateng.</p>
+        <p>Gue cek aplikasi. "Bus dalam 3 menit" — itu notifikasi dari 20 menit lalu. Gue pesen taksi online. Driver-nya cancel setelah 10 menit nunggu, alasannya "kejebak macet". Gue pesen lagi. Cancel lagi. Lagi. Cancel lagi.</p>
+        <p>Jam 11 siang, gue masih di halte. Job fair udah mulai dari jam 9.</p>
+        <p>"Baik, semesta. Gue ngerti." Gue mendongak ke langit, ngomong sama nggak ada siapa-siapa. "Apa ini efek samping yang Baskara bilang? Sial kecil terus-menerus?"</p>
+        <p>Nggak ada yang jawab. Tapi angin tiba-tiba bertiup kencang, bikin rambut gue berantakan dan satu lembar CV terbang ke selokan. Sisa dua.</p>
+
+        <p>Siangnya, gue nyamperin kantor pemasaran proyek mal Grand Kencana. Sebuah bangunan modern di pusat kota, kacanya mengkilap, lobinya wangi pengharum ruangan premium. Kebalikan total dari Warung Bu Jum.</p>
+        <p>"Saya mau tanya soal pembebasan lahan di daerah Jalan Kenanga," gue bilang ke resepsionis.</p>
+        <p>"Untuk keperluan?"</p>
+        <p>"Saya pemilik lahan di sana. Warung Bu Jum. Saya mau tanya kemungkinan..."</p>
+        <p>Resepsionisnya ngetik sesuatu. Senyumnya ramah tapi kosong. "Maaf, Mbak. Untuk lahan di Jalan Kenanga 14, statusnya sudah masuk daftar hitam. Kami tidak bisa memproses pembebasan lahan tersebut."</p>
+        <p>"Daftar hitam? Kenapa?"</p>
+        <p>"Riwayat surveyor kami di sana selalu... bermasalah. Pak Damar sendiri yang menginstruksikan untuk menunda pendekatan ke lahan itu sampai pemberitahuan lebih lanjut."</p>
+
+        <p>Damar. Damar Wicaksono. Nama itu muncul lagi. "Tapi kan proyeknya tetap jalan?"</p>
+        <p>"Proyek tetap berjalan, Mbak. Hanya lahan Anda yang... ditunda."</p>
+        <p>Gue keluar dari kantor itu dengan perasaan campur aduk. Di satu sisi, gue lega karena warung gue nggak jadi sasaran buldoser. Di sisi lain... gue nggak bisa jual. Sama sekali. Plan A gagal. Saatnya Plan B.</p>
+
+        <p>Sore harinya, gue balik ke warung. Kali ini niat gue jelas: kunci semua pintu, pasang gembok tambahan, dan pergi. Tapi pas gue sampe, Bu Sunarti udah di depan warung, mukanya panik.</p>
+        <p>"Mbak Rani! Untung dateng. Itu... itu di dalem..."</p>
+        <p>"Apa, Bu?"</p>
+        <p>"Saya nggak berani bilang. Pokoknya tadi siang saya mau bersihin gudang, tapi pintunya kebuka sendiri. Dan di dalemnya... ada anak kecil."</p>
+        <p>Gue langsung masuk. Di dalem warung, duduk manis di atas meja pelanggan, adalah Mbah Kromo. Hari ini dia pake kaos kaki belang-belang. Tangannya megang kerupuk.</p>
+        <p>"Siang, Bos Muda!" dia nyapa sambil nyamber kerupuk. "Kok siang-siang ke sini? Bukannya jam operasional kita malem ya?"</p>
+        <p>"Mbah Kromo... kok bisa siang-siang?"</p>
+        <p>"Oh, aku mah bisa. Yang nggak bisa cuma portalnya. Aku kan tuyul, bisa keluar kapan aja asal ada uang receh." Dia senyum lebar. "Tadi siang aku dapet seratusan di jalan. Lumayan."</p>
+        <p>Bu Sunarti ngintip dari pintu, mukanya pucat. "Mbak Rani... itu... anak kecil?"</p>
+        <p>"Anak tetangga, Bu," gue bohong cepet. "Saya yang suruh nungguin."</p>
+        <p>"Lho, tapi tadi saya liat dia tembus tembok—"</p>
+        <p>"Mungkin Bu Sunarti kecepatan. Sini, duduk dulu."</p>
+        <p>Gue anterin Bu Sunarti keluar, kasih minum, dan dengan susah payah meyakinkan dia bahwa yang dia liat cuma halusinasi karena kurang tidur. Setelah Bu Sunarti pulang dengan wajah masih ragu, gue balik ke dalem. Mbah Kromo udah habisin kerupuknya.</p>
+        <p>"Aku tau kamu mau kabur," katanya tiba-tiba. Gue berhenti. "Tadi siang kamu ngalaman apa? Kesandung? Kecipratan got? Nunggu bis lama? Ditolak aneh-aneh?" Dia melompat turun dari meja, jalan mendekat. "Itu efek ikatan, Bos Muda. Semakin jauh kamu dari warung, semakin sial kamu. Nggak percaya? Coba aja naik pesawat ke luar kota."</p>
+        <p>"Gue cuma mau hidup normal..."</p>
+        <p>"Hidup normal itu overrated." Mbah Kromo nyamperin tas gue, ngintip isinya. "Nenekmu dulu juga mau hidup normal. Tapi dia bertahan di sini 47 tahun. Tau kenapa?"</p>
+        <p>Gue geleng.</p>
+        <p>"Karena normal nggak selalu berarti bener. Dan aneh nggak selalu berarti salah." Dia berhenti di depan gue, matanya yang bulat sekarang menatap serius. "Tapi terserah kamu. Kalau kamu mau pergi, pergi. Cuma inget: Bu Marni masih nunggu pohonnya diselametin. Genderuwo di pojokan juga punya masalah yang belum selesai. Plus... Baskara."</p>
+        <p>"Apa soal Baskara?"</p>
+        <p>"Dia udah ngecek CV kamu."</p>
+        <p>"Apa?"</p>
+        <p>"Tadi siang. Dia baca CV kamu yang jatuh di selokan. Katanya: 'Typo di bagian pengalaman organisasi. Dan formatnya berantakan. Pantas ditolak terus.'"</p>
+        <p>Gue rasain muka gue merah. Campuran malu dan marah. "Dia bisa baca CV? Dia kan makhluk... setengah apa kek!"</p>
+        <p>"Setengah manusia. Dia lulusan S1, Bos Muda. Jurusan Ilmu Administrasi. Makanya dia jagain loket." Mbah Kromo ngambil receh dari sakunya, mainin koinnya. "Dia yang ngerancang sistem administrasi di sini. Sebelum dia dateng 3 tahun lalu, loket ini cuma pakai antrean manual. Chaos tiap malem. Kuntilanak rebutan antrean, genderuwo nangis di pojokan. Baskara yang bikin SOP, buku panduan, sama form pengaduan."</p>
+        <p>Otak gue nge-hang. Jadi Baskara bukan cuma penjaga portal misterius dengan muka dingin dan tanda bulan sabit di dahi. Dia juga lulusan administrasi yang ngerancang sistem birokrasi alam gaib.</p>
+        <p>"Terus kenapa dia sebal banget sama gue?"</p>
+        <p>"Dia nggak sebal. Dia cuma..." Mbah Kromo mikir sejenak. "...nggak mau kecewa lagi."</p>
+        <p>"Lagi?"</p>
+        <p>Tapi Mbah Kromo udah balik badan. "Udah maghrib, Bos Muda. Ayo turun. Hari ini aku kasih orientasi. Gratis. Tapi THR-nya duluan."</p>
+        <p>"THR? Ini aja baru hari pertama!"</p>
+        <p>"Hari pertama emang belum dapat THR, tapi kan bisa minta di depan."</p>
+        <p>Gue ngasih receh dua ribuan sambil pasrah.</p>
+
+        <p>Malam itu, gue resmi mulai "bekerja" di Loket Pengaduan Alam Gaib. Mbah Kromo yang jadi pemandu orientasi—sesuatu yang dia lakukan dengan semangat anak kecil nunjukin mainan baru, lengkap dengan celotehan receh yang kadang informatif, kadang absurd.</p>
+        <p>"Ini loket pengaduan. Fungsinya kayak customer service. Semua keluhan makhluk gaib yang berkaitan dengan wilayah kita, masuknya lewat sini. Mulai dari sengketa pohon, rebutan tempat tinggal, sampai keluhan personal kayak 'tetangga saya nyetel musik keras jam 2 pagi'. Iya, genderuwo juga bisa protes soal kebisingan."</p>
+        <p>"Mereka tinggalnya di mana?"</p>
+        <p>"Di mana-mana. Tapi yang terdaftar di sini cuma yang di wilayah kecamatan ini. Pohon-pohon, jembatan, sumur, bahkan pohon beringin di tengah alun-alun—semuanya punya 'penghuni' yang tercatat."</p>
+        <p>Gue liat antrean yang mulai terbentuk. Malam ini lebih pendek dari kemarin. Mungkin karena efek Selasa malam—gue nggak tau apakah makhluk gaib juga punya konsep "Selasa sepi pengunjung".</p>
+        <p>"Terus yang itu?" gue nunjuk loket kedua.</p>
+        <p>"Loket perizinan. Buat makhluk yang mau pindah domisili, ngajuin klaim tempat baru, atau perpanjang izin tinggal. Misalnya ada pohon baru ditanam di taman kota—kuntilanak yang mau pindah ke situ harus ngurus izin dulu."</p>
+        <p>"Serius? Mereka nggak bisa tinggal aja?"</p>
+        <p>"Nggak bisa. Semua diatur. Ini biar nggak bentrok. Dulu sebelum ada sistem, sering tawuran. Kuntilanak A ngakuin pohon yang udah ditempati Kuntilanak B. Genderuwo ngusir tuyul dari jembatan. Pernah sekali sampe ada demo besar-besaran. Yang demo 200 makhluk gaib, yang panik warga sekitar karena tiba-tiba hawa dingin semua."</p>
+        <p>Gue nyengir nggak percaya. "Demo? Mereka bawa poster juga?"</p>
+        <p>"Iya. Posternya 'HANTU JUGA PUNYA HAK'. Ditulis pake darah ayam."</p>
+        <p>"..."</p>
+        <p>"Itu coret-coretan, tenang aja." Mbah Kromo tertawa kecil. "Kita nggak se-serem itu, Bos Muda."</p>
+        <p>Kami lanjut ke meja administrasi—tempat Baskara sekarang duduk sambil ngisi buku besar. Dia nggak nengok sama sekali waktu gue lewat. Cuma tangannya yang terus bergerak, nulis sesuatu dengan pulpen kayu yang tintanya... merah mencurigakan.</p>
+        <p>"Jangan tanya itu tinta apa," bisik Mbah Kromo.</p>
+        <p>"Memangnya tinta apa?"</p>
+        <p>"Tinta dari buah mengkudu campur getah pohon tertentu. Bisa nyerap ke kertas astral. Biar tulisannya kebaca di dua dimensi."</p>
+        <p>"Rasional banget ya."</p>
+        <p>"Dia lulusan administrasi, Bos. Semua harus tercatat, semua harus sistematis."</p>
+        <p>Gue ngelirik Baskara sekali lagi. Dia masih nggak nengok. Tapi gue liat sudut bibirnya naik sedikit. Senyum tipis yang kayak... puas? Karena gue akhirnya ada di sini, belajar, bukannya kabur? Atau gue aja yang ge-er.</p>
+        <p>"Oke." Mbah Kromo berhenti di depan lemari arsip besar yang hampir setinggi langit-langit. "Ini arsip seluruh makhluk terdaftar. Disusun per abjad, per spesies, per wilayah. Kalau ada yang ngajuin pengaduan, cek dulu arsipnya—siapa dia, di mana tinggalnya, apa masalahnya sebelumnya. Jangan sampe ketipu."</p>
+        <p>"Ketipu?"</p>
+        <p>"Pernah. Dulu ada yang ngaku-ngaku kuntilanak buat dapet prioritas pengaduan. Ternyata cuma pocong iseng."</p>
+        <p>Gue ngusap muka. "Dunia gue sekarang..."</p>
+        <p>"Memang absurd. Tapi lama-lama seru." Mbah Kromo buka satu laci, ngeluarin map. "Nah, ini kasus Bu Marni. Tadi siang aku udah bantu risetin sedikit-sedikit. Pohon kenari di Jalan Flamboyan III, umur pohon 53 tahun, penghuni terdaftar: Marni binti..." Dia berhenti. Matanya menyipit baca tulisan. "Marni binti siapa?"</p>
+        <p>"Nggak jelas. Tulisannya burem. Tapi intinya, Bu Marni udah tinggal di pohon itu sejak dia meninggal—43 tahun yang lalu. Pohon itu satu-satunya properti yang dia punya. Kalau ditebang, dia kehilangan semua."</p>
+        <p>Gue inget muka Bu Marni semalem. Mata bengkak, suara putus asa. Dia nggak ngamuk-ngamuk kayak yang gue kira bakal dilakukan kuntilanak. Dia cuma... sedih. Dan minta tolong.</p>
+        <p>"Emangnya dia nggak bisa pindah pohon?"</p>
+        <p>"Bisa. Tapi harus ngurus izin dulu. Dan pohon pengganti harus memenuhi syarat: umur minimal 20 tahun, tinggi minimal 8 meter, dahan cukup buat bergelantungan. Plus, nggak boleh dekat sama pohon yang udah ada penghuninya." Mbah Kromo nyodorin daftar syarat yang panjangnya setengah meter. "Ini cuma sebagian. Lengkapnya di buku panduan halaman 78 sampai 112."</p>
+        <p>"112 halaman cuma buat syarat pindah pohon?"</p>
+        <p>"Makhluk gaib juga birokratis, Bos."</p>
+
+        <p>Satu jam kemudian, gue udah di depan meja Baskara. Bukan karena gue mau, tapi karena Mbah Kromo maksa. Katanya "orientasi harus ada sesi tanya jawab sama senior."</p>
+        <p>Baskara nutup buku besarnya. Nengok ke gue. Tatapannya kayak bos yang lagi interview calon karyawan—dan gue tau persis gimana rasanya karena gue udah ngalaman 47 kali.</p>
+        <p>"Jadi," katanya datar. "Masih mau kabur?"</p>
+        <p>"Sial kecil terus-menerus bikin gue mikir ulang."</p>
+        <p>"Itu baru efek satu hari. Minggu depan bisa lebih parah. Bulan depan? Lo bisa kesandung udara."</p>
+        <p>"Apa nggak ada cara buat lepas ikatan?"</p>
+        <p>Baskara ambil napas. "Ada. Satu: nemuin penerus yang bersedia. Dua: menyelesaikan seluruh pengaduan yang masih pending. Atau tiga..." Dia berhenti.</p>
+        <p>"Tiga apa?"</p>
+        <p>"Nunggu warung ini hancur bersama portal. Begitu portal hancur, ikatannya putus. Tapi konsekuensinya..." Dia tatap gue tajam. "...seluruh makhluk di wilayah ini kehilangan perlindungan. Mereka jadi liar. Nggak terikat aturan. Bisa-bisa seluruh kecamatan ini jadi kawasan angker permanen."</p>
+        <p>Gue diam. Mikir.</p>
+        <p>"Tapi itu bukan urusan lo, kan?" Baskara nyender ke kursinya. "Lo cuma mau jual warung, lunasin utang, cari kerja normal. Dunia gaib? Bukan tanggung jawab lo. Biarin aja mereka hancur. Toh lo nggak kenal mereka."</p>
+        <p>"Itu sarkasme ya?"</p>
+        <p>"Observasi."</p>
+        <p>Gue letakin map Bu Marni di meja. "Lo pikir gue nggak peduli?"</p>
+        <p>"Lo peduli?" Pertanyaan sederhana. Tapi nadanya menusuk. Kayak gue lagi diuji. Bukan soal pengetahuan administrasi atau kemampuan komunikasi. Tapi soal sesuatu yang lebih dalem.</p>
+        <p>"Gue... gue nggak tau," gue jujur. "Gue nggak minta ini semua. Tapi Bu Marni nangis di depan gue semalem. Dan gue nggak bisa berhenti mikirin itu."</p>
+        <p>Sesuatu berubah di mata Baskara. Cuma sekilas. Tapi gue liat. "Lo pernah ngeliat makhluk gaib nangis sebelumnya?" tanyanya.</p>
+        <p>"Nggak pernah."</p>
+        <p>"Kebanyakan manusia nggak pernah. Mereka cuma ngeliat hantu sebagai sesuatu yang serem, sesuatu yang harus dijauhi. Tapi di sini, lo bakal ngeliat mereka sebagai... orang. Dengan masalah, ketakutan, dan harapan. Persis kayak manusia."</p>
+        <p>Dia bangkit, jalan ke lemari arsip. Ngambil sesuatu. "Itu yang bikin nenek lo bertahan 47 tahun. Bukan karena sumpah atau ikatan. Tapi karena dia peduli."</p>
+        <p>Dia balik, bawa map tipis. "Ini kasus pertama yang dia tangani. Baca."</p>
+        <p>Gue buka mapnya. Di dalamnya, secarik kertas lusuh dengan tulisan tangan Bu Jum:</p>
+        <p style="font-style:italic; margin-left:1.2rem;">"Minggu, 12 Agustus 1976. Kasus #001: Kuntilanak muda bernama Sulastri. Kehilangan tempat tinggal karena pohonnya ditebang buat bangun jalan. Menangis di depan loket selama 3 jam. Solusi: mencarikan pohon pengganti di kebun belakang masjid. Butuh 2 minggu negosiasi dengan penunggu kebun. Berhasil."</p>
+        <p>Gue baca lagi. Dan lagi. Bayangan Bu Jum muda, sendirian, baru dapat warisan ini juga, menghadapi masalah yang sama—tapi dia nggak kabur. Dia nyari solusi.</p>
+        <p>"Lo mirip dia," kata Baskara pelan. Gue nengok. Tapi dia udah balik ke mejanya, mukanya datar lagi.</p>
+        <p>"Mirip dari segi apa?"</p>
+        <p>"Stresnya. Beliau juga sering ngomel tiap malem."</p>
+        <p>"Itu pujian apa hinaan?"</p>
+        <p>"Terserah interpretasi."</p>
+        <p>Gue setengah pengen ketawa, setengah pengen nimpuk dia pake map.</p>
+
+        <p>Jam 9 malam, gue mulai paham kenapa sistem administrasi di sini harus rapi. Antrean makin panjang. Sebagian besar cuma konsultasi kecil—tuyul yang ngeluh jatah recehannya berkurang, pocong yang minta izin pindah kuburan karena tanahnya becek, bahkan ada genderuwo yang ngadu karena suara karaoke tetangga keras banget.</p>
+        <p>"Tunggu," gue motong. "Genderuwo ngeluh soal karaoke tetangga? Bukannya mereka sendiri yang suka bikin suara?"</p>
+        <p>"Justru itu, Bos Muda." Mbah Kromo yang duduk di samping gue nyengir. "Dia nggak bisa tidur karena suara dangdut. Katanya 'aku kan cuma gedebuk-gedebuk doang, ini manusia nyanyi sampe jam 2 pagi'. Dia udah tiga kali protes tapi nggak ada yang dengerin. Manusia-nya juga nggak bisa denger suara genderuwo."</p>
+        <p>"Terus solusinya gimana?"</p>
+        <p>"Kita yang harus negosiasi. Kirim surat resmi ke RT setempat, bilang ada warga yang keberatan. Nggak perlu nyebutin kalau warganya genderuwo."</p>
+        <p>Ini semua terasa absurd. Tapi di sisi lain... gue mulai ngeliat polanya. Sistem di sini berfungsi kayak kantor kelurahan—cuma saja warga yang dilayani adalah makhluk-makhluk yang secara teknis nggak diakui negara.</p>
+        <p>"Formulir pengaduan standar udah disediain," Baskara tiba-tiba muncul di samping gue, bikin gue kaget. "Lo tinggal isi nama, jenis makhluk, alamat domisili, kronologi masalah, dan tuntutan. Nanti kita proses. Ringan bisa selesai sehari, berat bisa sampe seminggu. Tergantung negosiasi."</p>
+        <p>"Dan gue harus ngerjain semua ini sendirian?"</p>
+        <p>"Nggak. Ada gue. Ada Mbah Kromo. Ada dua staf part-time yang biasanya dateng akhir pekan."</p>
+        <p>"Staf part-time? Makhluk juga?"</p>
+        <p>"Setengah." Baskara ngasih gue buku tebal. "Ini SOP lengkap. Pelajari. Besok lo udah harus bisa nanganin pengaduan ringan sendiri."</p>
+        <p>Gue buka halaman pertama. Daftar isinya aja 13 halaman.</p>
+        <p>"Lo serius? Ini lebih tebal dari skripsi gue."</p>
+        <p>"Nilai skripsi lo berapa?"</p>
+        <p>"B."</p>
+        <p>"Itu sebabnya."</p>
+        <p>Gue tatap dia dengan dongkol. "Lo ngomong dikit-dikit, tapi isinya nyebelin semua. Sadar nggak?"</p>
+        <p>Baskara mengangkat bahu. "Efisiensi komunikasi. Gue nggak suka basa-basi."</p>
+        <p>"Jelas. Karena basa-basi butuh kepribadian."</p>
+        <p>Mbah Kromo cekikikan di pojokan. "Wah, mulai. Debat pertama."</p>
+        <p>"Ini bukan debat. Ini feedback profesional," gue membela diri.</p>
+        <p>"Feedback diterima. Tapi nggak ada jaminan perubahan." Baskara balik badan, jalan ke mejanya. Tapi sebelum duduk, dia berhenti. "Rani."</p>
+        <p>"Apa?"</p>
+        <p>"Tadi siang CV lo yang jatuh di selokan. Gue edit dikit." Dia lempar selembar kertas ke arah gue. "Siapa tau berguna nanti."</p>
+        <p>Gue tangkap kertas itu. CV gue. Tapi udah dicoret-coret. Ada tanda panah, komentar di pinggir, dan coretan merah di bagian "pengalaman kerja" yang diganti:</p>
+        <p style="font-style:italic; margin-left:1.2rem;">"Pengalaman administratif: MENGELOLA LOKET PENGADUAN ALAM GAIB RAYON KECAMATAN (Warisan, 2024–sekarang). Mencakup manajemen konflik, negosiasi antarpesies, pengarsipan dokumen astral, dan koordinasi dengan pemangku kepentingan lintas dimensi."</p>
+        <p>Gue bengong. "Ini... lo serius nulis ini?"</p>
+        <p>"Siapa tau HRD ada yang bisa baca yang tersirat."</p>
+        <p>Gue nggak tau harus ketawa atau berterima kasih. Jadi gue diem aja, simpen CV itu ke dalam tas. Tapi sesuatu di dalem dada gue terasa aneh. Hangat dikit. Mungkin karena Baskara ngeluangin waktu buat baca CV gue. Atau mungkin karena dia peduli—dengan caranya yang menyebabkan. Atau mungkin karena gue baru sadar kalau dia nggak se-dingin yang gue kira.</p>
+
+        <p>Jam 11 malam, gue mulai ngerjain tugas pertama: mencatat pengaduan Bu Marni secara resmi. Mbah Kromo udah balik ke "istana"-nya—entah apa maksudnya, gue males nanya. Baskara masih di mejanya, sibuk sama tumpukan dokumen. Beberapa makhluk antre di depan loket, tapi suasananya udah lebih tenang.</p>
+        <p>Gue duduk di meja kerja yang baru dikasih. Meja kayu jati, permukaannya banyak goresan bekas pulpen. Kursinya agak reot. Tapi entah kenapa rasanya lebih nyaman daripada kursi tunggu di job fair.</p>
+        <p>Gue isi formulir Bu Marni:</p>
+        <p style="margin-left:1.2rem; font-size:0.95rem;">Nama Pengadu: Marni binti ???<br>
+        Spesies: Kuntilanak<br>
+        Alamat Domisili: Pohon Kenari, Jalan Flamboyan III, RT 04 RW 02<br>
+        Jenis Pengaduan: Ancaman penggusuran tempat tinggal<br>
+        Kronologi: Proyek pembangunan mal Grand Kencana akan menebang pohon kenari yang menjadi tempat tinggal pengadu. Waktu eksekusi: 3 hari lagi.</p>
+        <p>Gue berhenti. "Tiga hari." Gue baca ulang kronologi dari catatan Mbah Kromo. Iya, bener. Kontraktor udah ngasih tenggat 3 hari sebelum pohon itu ditebang. Dan itu kemarin. "Besok lusa."</p>
+        <p>Jantung gue berdebar lebih keras. Ini bukan cuma soal nangis-nangis di depan loket. Ini ada deadline. Nyata. Mendesak. Dan gue nggak tau harus ngapain.</p>
+        <p>Tiba-tiba HP gue bunyi. Notifikasi WhatsApp. Dari: Sarah. "Ran, lo di mana? Udah 2 hari ngilang. Besok gue ke tempat lo ya. Mau liat warungnya."</p>
+        <p>Gue liat jam. Sarah biasanya tidur jam 10. Tapi ini dia masih bangun, ngechat gue. "Jangan besok," gue balas cepet. "Lagi beres-beres. Masih berantakan."</p>
+        <p>"Justru gue mau bantuin. Jam 6 sore gue ke sana."</p>
+        <p>Jam 6 sore. Tepat setengah jam sebelum maghrib. Tepat setengah jam sebelum portal buka dan antrean makhluk halus mulai. "Sarah, serius. Jangan."</p>
+        <p>"Kenapa? Emangnya kenapa kalo malem?"</p>
+        <p>Gue nggak bisa jawab. Gue tatap layar HP. Di seberang ruangan, Baskara liat ke arah gue. "Ada masalah?"</p>
+        <p>"Sahabat gue. Dia mau dateng besok sore. Dia nggak tau apa-apa. Gue nggak bisa bilang apa-apa."</p>
+        <p>"Makanya, salah satu aturan nggak tertulis di sini," Baskara meletakkan pulpennya, "jangan terlalu dekat sama manusia biasa. Mereka bakal curiga. Dan lo bakal kesulitan jelasin."</p>
+        <p>"Itu sahabat gue satu-satunya."</p>
+        <p>Baskara diem sebentar. "Dulu nenek lo juga punya sahabat. Lama-lama mereka menjauh. Nggak bisa ngertiin kenapa Bu Jum selalu ngilang tiap maghrib, selalu capek tiap pagi, selalu ada aja alasan buat nggak ikut acara malam."</p>
+        <p>Gue inget Bu Jum. Terakhir gue jenguk dua tahun lalu, dia sendirian. Nggak ada temen yang nemenin. Gue pikir dia cuma penyendiri. Ternyata...</p>
+        <p>"Lo ngomong gitu, apa berarti lo nyuruh gue mutusin hubungan sama Sarah?"</p>
+        <p>"Bukan. Gue cuma kasih tau konsekuensinya."</p>
+        <p>Konsekuensi. Lagi-lagi konsekuensi. Sejak terima warisan ini, hidup gue jadi penuh konsekuensi yang nggak pernah gue bayangin. Gue liat lagi HP gue. Sarah udah ngetik lagi. "Ran? Hello? Kenapa diem aja?"</p>
+        <p>"Sorry. Lagi sibuk. Besok gue kabarin lagi ya."</p>
+        <p>"Oke. Tapi gue tetep ke sana lho kalo lo ngilang lagi. Gue khawatir."</p>
+        <p>Gue taruh HP. Pijat pelipis. Di luar ruangan, suara langkah kaki berat mendekat. Pintu loket kebuka, dan sosok besar berbulu—genderuwo yang kemarin ketakutan di pojokan—masuk lagi. Kali ini dia nggak sendiri. Dia gandeng sosok kecil: wewe gombel, yang mukanya sendu.</p>
+        <p>"Permisi..." suara genderuwo itu pelan banget. "Saya... saya mau lapor."</p>
+        <p>Gue dan Baskara saling liat. "Silakan," gue bilang, berusaha profesional.</p>
+        <p>Genderuwo itu maju, wewe gombel di belakangnya masih menunduk. "Nama saya Broto," katanya, suaranya gemetar. "Ini istri saya, Weni. Kami... kami kehilangan anak."</p>
+        <p>Gue terpaku. "Bukan hilang diculik," cepatnya meralat. "Anak kami... anak asuh kami. Dia manusia. Namanya Dimas. Umur 7 tahun. Orang tuanya sering ninggalin dia sendirian di rumah. Weni... Weni yang selama ini jagain dia kalo malem. Nyanyiin dia sampe tidur. Tapi tiga hari lalu, orang tuanya pindah rumah. Bawa Dimas pergi. Kami nggak tau ke mana."</p>
+        <p>Weni si wewe gombel mulai nangis. Tangisannya bukan yang serem. Bukan lolongan. Cuma isakan kecil. "Kami cuma mau tau Dimas baik-baik aja. Kami cuma mau..." Broto menelan ludah. "...pamitan."</p>
+        <p>Ruangan hening. Gue nggak bisa ngomong. Gue liat Baskara. Mukanya masih dingin, tapi ada sesuatu di matanya. Kilasan yang gue tangkap. "Ini... ini di luar SOP," bisik gue ke dia.</p>
+        <p>"Semua yang di luar SOP," Baskara berbisik balik, "biasanya yang paling penting."</p>
+        <p>Gue menatap Broto dan Weni. Mereka gandengan tangan. Genderuwo dan wewe gombel. Pasangan yang di film horor bakal digambarin serem, di sini duduk di depan gue, nangis karena kehilangan anak asuh. Dunia gue bener-bener udah jungkir balik.</p>
+        <p>"Baik." Gue tarik napas. "Saya akan bantu. Tapi saya perlu data lengkap: alamat lama, nama orang tua, ciri-ciri anak. Dan..." Gue inget deadline Bu Marni. "...kita harus cepet. Karena besok lusa ada pohon yang harus diselametin."</p>
+        <p>Broto dan Weni ngangguk cepat. Mbah Kromo yang tiba-tiba muncul lagi dari entah mana, langsung nyodorin formulir. "Uang receh dulu," bisiknya. Kali ini gue yang ngasih receh, tanpa diminta.</p>
+
+        <p>Pukul setengah tiga subuh, gue akhirnya nutup loket. Antrean udah kosong. Baskara udah beresin mejanya. Mbah Kromo udah "pulang" entah ke mana. Di luar, langit mulai abu-abu—tanda subuh sebentar lagi.</p>
+        <p>Gue duduk sendirian di meja kerja baru, dikelilingi tumpukan formulir yang baru gue isi sepertiga. Ada pengaduan Bu Marni. Ada pengaduan Broto dan Weni. Ada tiga pengaduan kecil lain yang harusnya bisa diselesaikan cepet. Tapi deadline Bu Marni yang paling deket. Besok lusa.</p>
+        <p>"Lo masih di sini." Gue nengok. Baskara berdiri di pintu, udah siap-siap pulang. Jaket item, tas selempang. Kelihatan kayak mahasiswa biasa, bukan penjaga portal gaib.</p>
+        <p>"Gue cuma... nyoba nyusun prioritas. Kayak di kuliah dulu."</p>
+        <p>"Bedanya, kalo lo telat ngumpulin tugas kuliah, dosen marah. Kalo lo telat nyelametin pohon..." Dia nggak lanjutin.</p>
+        <p>"Lo pasti tau gimana caranya, kan?" Baskara diem. "Lo bisa bantu gue, kan? Lo udah di sini tiga tahun. Lo pasti ngerti cara ngadepin kontraktor, cara ngehentiin buldoser—"</p>
+        <p>"Nggak semua bisa dihentiin."</p>
+        <p>"Tapi Bu Marni—"</p>
+        <p>"Gue udah coba." Suaranya tiba-tiba lebih keras. "Tiga bulan lalu, waktu proyek ini pertama diumumin. Gue udah kirim surat resmi. Gue udah datengin kantor pemasarannya. Gue udah ngomong sama mandor kontraktor. Mereka nggak peduli. Malah sekarang lahan ini jadi target terakhir mereka."</p>
+        <p>Gue terkejut. "Lo udah nyoba?"</p>
+        <p>"Lo pikir gue diem aja selama ini?" Matanya menatap gue. Ada frustrasi yang dia sembunyiin. "Portal ini rumah gue, Rani. Sama kayak Bu Marni. Sama kayak Broto. Sama kayak lo sekarang. Gue udah coba semua cara resmi. Nggak mempan. Satu-satunya yang bisa ngehentiin mereka cuma kekuatan hukum yang lebih tinggi."</p>
+        <p>"Sertifikat tanah pusaka?" Dia ngangguk. "Tapi itu cuma berlaku kalo kita bisa buktiin bahwa tanah ini punya nilai sejarah atau budaya yang dilindungi. Dan kita butuh bantuan dari pihak yang ngerti."</p>
+        <p>"Siapa? Notaris?"</p>
+        <p>"Bukan. Arkeolog. Atau antropolog. Orang yang bisa validasi bahwa tanah ini penting secara kultural."</p>
+        <p>Di luar, azan subuh mulai berkumandang. Langit makin terang. Dan gue bisa liat wajah Baskara sekarang—bukan cuma dingin dan sarkastik, tapi juga capek. Capek berjuang sendirian.</p>
+        <p>"Gue bantuin," gue bilang. "Kita cari orang itu. Bareng-bareng."</p>
+        <p>Dia menatap gue lama. "Lo beneran mau?"</p>
+        <p>"Gue nganggur delapan bulan, Baskara. Nggak ada perusahaan yang mau terima gue. Mungkin ini kerja gue yang sebenarnya." Gue ketawa kecil. "Plus, gue nggak kuat kalo kesandung batu lagi."</p>
+        <p>Untuk pertama kalinya, Baskara tersenyum. Senyumnya kecil banget. Cuma sudut bibir yang naik sedikit. Tapi itu senyum beneran. Bukan sarkasme. "Namaku Kara," katanya tiba-tiba.</p>
+        <p>"Hah?"</p>
+        <p>"Baskara Anggara Jati. Panggilannya Kara. Cuma nenek lo yang manggil itu."</p>
+        <p>Gue ngerasain sesuatu aneh lagi di dada. Lebih hangat. "Oke... Kara. Besok kita mulai?"</p>
+        <p>"Besok. Tapi sekarang lo pulang. Mandi. Tidur. Besok sore kita ketemu lagi." Dia jalan keluar. Tapi sebelum bener-bener pergi, dia berhenti. "Rani."</p>
+        <p>"Apa?"</p>
+        <p>"Selamat hari pertama kerja." Dan dia pergi.</p>
+        <p>Gue duduk sendirian di meja kerja, di loket pengaduan alam gaib, sambil pegang formulir yang belum selesai—dan untuk pertama kalinya dalam delapan bulan, gue ngerasa kayak gue ada di tempat yang tepat. Meskipun tempat itu isinya kuntilanak, tuyul, genderuwo, dan bos dengan kepribadian nyebelin.</p>
+    </div>
+
+    <div class="page-number">2</div>
+
+    <!-- ================= BAB 3 ================= -->
+    <div class="novel-text">
+        <div class="chapter-title">BAB 3 — Antrean Panjang, Masalah Lebih Panjang</div>
+
+        <p>Hari kedua kerja gue dimulai dengan seseorang—sesuatu—yang memukul meja.</p>
+        <p>"SAYA MAU PROtes!" Suara itu melengking, bikin beberapa formulir yang udah gue susun rapi berterbangan. Gue mendongak dan nemu sosok setinggi pinggang berdiri di depan meja, mukanya merah padam, tangannya ngepal-ngepal kecil.</p>
+        <p>Tuyul. Tapi bukan Mbah Kromo.</p>
+        <p>"Maaf, Bapak...?"</p>
+        <p>"TOGOG! Nama saya Togog!" Dia naikin dirinya ke kursi dengan susah payah, terus duduk dengan kaki menggantung. "Saya sudah 200 tahun kerja jadi tuyul! Dua ratus tahun! Dan gaji saya nggak pernah naik!"</p>
+        <p>Gue mengerjapkan mata. "Gaji?"</p>
+        <p>"Uang receh! Saya setiap malem diperintah majikan, nyolongin recehan dari celengan, warung, kotak amal—terus saya setor ke dia! Jatah saya cuma 15 persen! Lima belas persen! Itu nggak manusiawi!"</p>
+        <p>"Tapi Bapak kan bukan manusia..."</p>
+        <p>"Bukan berarti nggak butuh kesejahteraan!" Togog mukulin meja lagi. Kali ini lebih keras, bikin gelas berisi teh yang gue bikin tadi siang bergetar. "Saya baca di koran bekas yang buat bungkus gorengan—ada istilah UMR! Upah Minimum Regional! Kenapa tuyul nggak punya UMR?!"</p>
+        <p>Gue pijat pelipis. Jam setengah delapan malam dan gue udah dapet kasus ketenagakerjaan versi dunia gaib.</p>
+        <p>"Bapak Togog," gue mulai, berusaha sabar, "jadi maksud Bapak... Bapak ingin ada standar upah untuk tuyul?"</p>
+        <p>"Bukan cuma itu! Saya mau jaminan hari tua! Tuyul kan nggak bisa pensiun! Kalau udah nggak kuat nyolong receh, kami mau apa? Tinggal di kolong jembatan?" Matanya berkaca-kaca. "Teman saya, Mbah Warto, dulu tuyul hebat. Sekarang jari-jarinya rematik, nggak bisa lagi mecahin celengan. Dia hidup dari belas kasihan genderuwo yang kasih dia tempat di bawah pohon. Itu nggak adil!"</p>
+        <p>Gue menatap Togog. Di belakangnya, Mbah Kromo—yang dari tadi memperhatikan sambil makan kerupuk—ngasih gue kode dengan anggukan kecil. Ini beneran. Masalah lama yang nggak pernah selesai.</p>
+        <p>"Baik." Gue ambil kertas. "Saya catat dulu tuntutannya. Tapi sebelumnya, Bapak paham kan kalau ini sistem yang udah berjalan lama? Nggak bisa berubah dalam semalam."</p>
+        <p>"Tapi harus ada yang mulai! Bu Jum dulu selalu bilang 'nanti, nanti'. Sekarang Bu Jum udah nggak ada. Saya mau pemilik baru yang lebih progresif!"</p>
+        <p>Progresif. Tuyul ini pakai kata progresif. "Bapak dapet kata itu dari mana?"</p>
+        <p>"Dari spanduk partai politik yang dipasang dekat kuburan. Katanya 'Kepemimpinan Progresif untuk Indonesia Maju'. Saya kira cocok."</p>
+        <p>Gue nggak tau harus ketawa atau nangis.</p>
+
+        <p>Setengah jam kemudian, setelah Togog pergi dengan janji bahwa tuntutannya akan "dikaji secara serius", gue nyender ke kursi sambil ngeliat langit-langit. "Ini baru satu kasus," bisik gue ke diri sendiri. "Masih ada antrean."</p>
+        <p>Mbah Kromo mendekat, masih dengan kerupuk di tangan. Kali ini kerupuk udang—gue tau karena aromanya nyebar ke seluruh ruangan. "Jangan khawatir, Bos Muda. Malam ini memang lagi ramai. Besok mungkin lebih sepi." Dia berhenti, mikir. "Atau lebih rame. Susah diprediksi."</p>
+        <p>"Lo menghibur banget, Mbah."</p>
+        <p>"Terima kasih. Itu keahlianku." Dia nyodorin sepotong kerupuk. "Mau? Biar nggak stres. Gratis."</p>
+        <p>Gue ambil kerupuknya tanpa pikir panjang. Rasa udangnya asin, renyah. Seenggaknya makanan di sini normal.</p>
+        <p>"Kasus selanjutnya!" seru Mbah Kromo, dan seorang perempuan berkerudung putih melayang masuk. Gue langsung mengenali dia. Kuntilanak. Tapi bukan Bu Marni. Yang ini lebih muda—wajahnya lebih segar, matanya lebih cerah, dan dia tersenyum malu-malu.</p>
+        <p>"Selamat malam, Mbak...?" gue memulai.</p>
+        <p>"Siska, Mbak. Saya Siska." Suaranya lembut. "Saya kuntilanak penghuni pohon beringin di taman kota."</p>
+        <p>"Ada yang bisa saya bantu, Mbak Siska?"</p>
+        <p>Siska memainkan ujung kerudungnya. "Saya... saya mau curhat."</p>
+        <p>Gue lirik Mbah Kromo. Dia mengangkat bahu. Ngalir aja. "Silakan."</p>
+        <p>"Jadi... tiga bulan lalu, saya dikenalin sama seseorang. Eh, sesosok. Dia genderuwo. Namanya Yudo. Dia jagain jembatan di perbatasan kecamatan." Siska memerah—iya, kuntilanak bisa memerah. Pipinya yang pucat berubah agak pink. "Kami mulai deket. Setiap malem Jumat dia dateng ke pohon saya, bawain bunga kenanga. Dia romantis banget, Mbak."</p>
+        <p>Gue nyatet sambil dengerin. Ini mulai kayak sesi curhat di kafe, bukan loket pengaduan.</p>
+        <p>"Terus apa masalahnya?"</p>
+        <p>"Jarak." Siska mendesah dramatis. "Jembatannya di perbatasan kecamatan, Mbak. Itu jauh. Untuk ukuran kami, itu seperti... LDR Jakarta-Surabaya. Bedanya, kami nggak bisa video call. Dia juga nggak bisa pindah karena jembatan itu warisan keluarganya. Saya juga nggak bisa ninggalin pohon beringin. Jadi kami cuma ketemu seminggu sekali."</p>
+        <p>"Dan Mbak Siska mau...?"</p>
+        <p>"Saya mau ngajuin permohonan pemindahan domisili. Tapi saya nggak ngerti prosedurnya. Kata temen saya, sekarang ngurusnya ke sini. Ada formulir khusus. Banyak syaratnya."</p>
+        <p>Gue ingat Mbah Kromo semalem nunjukin daftar syarat pindah pohon sepanjang setengah meter. "Iya, ada. Tapi prosesnya panjang, Mbak. Bisa berminggu-minggu."</p>
+        <p>"Nggak apa-apa. Saya rela." Siska menatap gue dengan mata berbinar. "Saya sayang sama dia, Mbak. Kami mau serius. Ke depannya, kami mau punya anak—eh, maksudnya, anak asuh. Kayak Broto dan Weni."</p>
+        <p>Gue menatap Siska. Di balik penampilan kuntilanaknya, dia cuma... cewek yang lagi jatuh cinta. Dengan segala drama dan harapannya. "Baik. Saya bantu urusin formulirnya. Tapi Mbak Siska harus sabar, ya."</p>
+        <p>"Terima kasih, Mbak!" Siska hampir melayang kegirangan. "Eh, Mbak—pemilik baru ini ramah ya. Nggak kayak yang dulu."</p>
+        <p>"Yang dulu? Maksudnya Baskara?"</p>
+        <p>"Bukan. Sebelum Baskara. Waktu Bu Jum masih sendiri. Beliau baik, tapi suka lupa. Saya pernah ngajuin permohonan yang sama dua tahun lalu, formulirnya hilang entah di mana." Siska meringis. "Mbak lebih... rapi kayaknya."</p>
+        <p>Gue nggak tega bilang kalau meja gue sekarang udah kayak kapal pecah. "Terima kasih, Mbak. Saya usahakan."</p>
+        <p>Siska melayang pergi dengan senyum yang—gue akui—agak creepy karena kepalanya muter 180 derajat pas bilang dadah. Tapi setidaknya dia senang. Gue coret satu kasus dari daftar. Masih ada... gue itung... tujuh lagi.</p>
+
+        <p>"Mundur, mundur! SAYA MAU LAPOR!" Suara berat menggelegar. Gue mendongak. Sebuah sosok besar memasuki ruangan—genderuwo, lebih besar dari Broto. Bulunya lebih gelap, matanya merah, dan dia membawa sesuatu di tangannya: sebuah ransel kecil bergambar kartun dinosaurus.</p>
+        <p>"NAMA SAYA YUDO!"</p>
+        <p>Gue dan Mbah Kromo saling pandang. Yudo. Genderuwo yang barusan disebut Siska.</p>
+        <p>"Eh, Pak Yudo..." Gue berusaha tenang meskipun dia ngegedein diri di depan meja. "Barusan Mbak Siska ke sini. Beliau ngajuin pindah domisili supaya lebih deket sama Bapak."</p>
+        <p>Mata Yudo langsung berubah. Merahnya meredup. Bahunya yang tadinya tegang mendadak turun. "Di... dia ngajuin itu? Beneran?"</p>
+        <p>"Iya. Baru saja."</p>
+        <p>Yudo mengempis—secara harfiah, tubuhnya yang tadinya mengembang kayak balon tiba-tiba menciut ke ukuran normal. "Saya... saya kira dia mau mutusin saya."</p>
+        <p>"Kenapa?"</p>
+        <p>"Seminggu ini dia susah dihubungi. Saya pikir dia ilfeel karena saya telat dateng waktu kencan terakhir." Yudo duduk di lantai, karena kursi yang ada terlalu kecil buat dia. "Padahal saya telat karena harus bantuin rombongan pocong nyebrang jembatan. Susah ngatur mereka—30 pocong, semuanya lompat nggak kompak."</p>
+        <p>Gue nggak bisa nahan senyum. "Jadi Bapak ke sini untuk...?"</p>
+        <p>"Awalnya saya mau laporin Siska. Kira dia ngilangin saya. Tapi ternyata dia malah..." Yudo mengusap matanya—genderuwo ini nangis. "Dia beneran mau pindah demi saya?"</p>
+        <p>"Dia bilang dia sayang sama Bapak."</p>
+        <p>Yudo terisak. Suaranya berat, kayak gorila yang lagi flu. "Saya juga sayang sama dia, Mbak. Saya nggak tau harus ngomong apa..."</p>
+        <p>"Mulai dengan nggak ngegedein badan di dalam ruangan," potong suara dari belakang. Baskara. Dia baru masuk dari pintu belakang, tangan kanannya megang map, tangan kirinya megang kopi dalam gelas plastik. Rambutnya agak basah—mungkin abis kena hujan rintik di luar.</p>
+        <p>"Kara. Baru dateng?" Gue nyapa. Panggilan itu masih terasa asing di lidah, tapi dia nggak protes.</p>
+        <p>"Telat. Macet di jalan astral. Ada rombongan banshee dari Eropa lewat, jalur padat." Dia duduk di mejanya, sama sekali nggak peduli dengan Yudo yang masih terisak di lantai. "Yudo, lo masih di sini? Siska udah duluan."</p>
+        <p>"Saya tau. Saya cuma... terharu."</p>
+        <p>"Terharu boleh. Tapi jangan sampe banjir. Lantainya tanah liat, susah ngeringin."</p>
+        <p>Yudo bangkit, menyeka air mata. "Terima kasih, Mbak... Mbak siapa?"</p>
+        <p>"Rani."</p>
+        <p>"Terima kasih, Mbak Rani." Dia maju, dan sebelum gue bisa menghindar, dia udah ngegenggam tangan gue dengan kedua tangannya yang besar dan berbulu. "Kalau nanti kami jadi nikah, Mbak harus datang. Saya undang."</p>
+        <p>"Nikah? Kalian bisa nikah?"</p>
+        <p>"Di alam kami bisa. Ada sesepuh yang ngurusin. Nanti makan-makan. Saya masakin nasi tumpeng." Yudo tersenyum lebar, dan untuk pertama kalinya gue sadar bahwa genderuwo juga bisa kelihatan ramah—meskipun taringnya masih sedikit mengintimidasi.</p>
+        <p>Setelah Yudo pergi, Baskara menatap gue dari mejanya. "Lo barusan dapet undangan nikahan genderuwo."</p>
+        <p>"Sepertinya begitu."</p>
+        <p>"Cepet juga."</p>
+        <p>"Itu pujian?"</p>
+        <p>"Observasi."</p>
+        <p>Gue memutar mata. Tapi sebelum gue bisa nimpuk dia dengan pulpen, pintu terbuka lagi. Kali ini yang masuk membuat gue langsung berdiri.</p>
+        <p>"Permisi..." Seorang perempuan berselendang merah masuk sambil menggendong sesuatu. Wewe gombel. Usianya kelihatan lebih tua dari Weni. Di gendongannya, ada seorang anak kecil—manusia. Perempuan, sekitar 4 tahun, tertidur pulas.</p>
+        <p>"Saya Mintarsih." Suaranya pelan, hati-hati. "Saya minta tolong. Ini anak majikan saya."</p>
+        <p>Gue mendekat. Anak dalam gendongannya bersih, rambutnya dikepang dua. Pipinya tembem. Tidurnya tenang. "Anaknya kenapa?"</p>
+        <p>"Bukan kenapa-napa. Tapi..." Mintarsih menghela napas. "Majikan saya sering ninggalin dia sendirian. Pulang malam, kadang nggak pulang. Saya yang jagain tiap malem. Mandiin. Suapin makan malam. Dongengin sebelum tidur."</p>
+        <p>Cerita yang mirip dengan Broto dan Weni. Tapi ini lebih buruk—anaknya masih di sini, diabaikan setiap hari. "Sekarang majikan saya mau pindah ke luar kota. Mereka mau bawa anak ini. Tapi saya tau, di sana juga bakal sama. Saya... saya nggak rela." Mintarsih menunduk. "Saya pengen ngajuin diri jadi wali resmi."</p>
+        <p>"Wali resmi? Maksudnya... mengasuh secara sah?"</p>
+        <p>"Di alam kami, wewe gombel bisa mengajukan status wali kalau orang tua manusia terbukti lalai. Tapi harus ada persetujuan dari loket pengaduan dan sidang sesepuh." Mintarsih menatap gue dengan tatapan memohon. "Saya udah 12 tahun ngasuh anak-anak terlantar, Mbak. Tapi nggak pernah terdaftar resmi. Saya cuma... muncul, bantu, pergi. Tapi anak ini beda. Saya sayang dia seperti anak sendiri."</p>
+        <p>Gue memandang anak kecil dalam gendongannya. Wajah polos itu bergerak sedikit, mungkin mimpi indah.</p>
+        <p>"Ini kasus berat," Baskara bersuara. Dia udah berdiri di samping gue, lebih dekat dari biasanya. "Sidang sesepuh cuma diadakan setahun sekali. Dan syaratnya rumit: kita butuh bukti kelalaian, kesaksian dari makhluk lain yang pernah melihat, plus tanda tangan dari tiga sesepuh."</p>
+        <p>"Itu bisa diurus?"</p>
+        <p>"Bisa. Tapi lo harus siap sidang. Dan sidangnya..." Dia menatap Mintarsih. "...nggak selalu berpihak ke pemohon."</p>
+        <p>"Aku siap," Mintarsih menjawab tegas. "Aku bakal ngumpulin semua bukti. Aku bakal panggil saksi-saksi. Aku cuma butuh loket ini ngeluarin surat permohonan resminya."</p>
+        <p>Gue menatap Baskara. Dia ngangguk pelan. "Baik." Gue ambil kertas khusus—surat sakti, Mbah Kromo nyebutnya. "Saya buatkan surat permohonannya. Tapi proses selanjutnya ada di Mbak Mintarsih."</p>
+        <p>"Saya ngerti. Terima kasih, Mbak." Mintarsih membungkuk—sulit dilakukan sambil menggendong anak, tapi dia berusaha. "Nama Mbak siapa?"</p>
+        <p>"Rani."</p>
+        <p>"Mbak Rani, terima kasih. Semoga kebaikan Mbak dibalas berlipat." Dia pergi. Ruangan kembali sepi, kecuali suara Mbah Kromo yang lagi ngitung receh di pojokan.</p>
+        <p>"Ini..." Gue menatap Baskara. "Tadi malam Broto dan Weni kehilangan anak asuh. Sekarang Mintarsih mau jadi wali resmi anak asuhnya. Apa semua wewe gombel kayak gini?"</p>
+        <p>"Wewe gombel," Baskara bersandar di meja, "adalah makhluk yang tercipta dari kesedihan ibu yang kehilangan anak. Mereka nggak bisa punya anak sendiri. Tapi naluri keibuannya tetap ada. Jadinya mereka mencari anak-anak yang terlantar untuk diasuh."</p>
+        <p>"Itu... tragis."</p>
+        <p>"Dan indah." Mata Baskara menatap pintu yang baru saja dilewati Mintarsih. "Mereka adalah bukti bahwa nggak semua yang 'menyeramkan' itu jahat. Kadang yang paling menakutkan justru yang paling penyayang."</p>
+        <p>Gue memandang Baskara. Cahaya obor di dinding memantul di wajahnya, bikin tanda bulan sabit di dahinya kelihatan lebih jelas. Untuk seseorang yang katanya dingin dan sarkastik, dia barusan ngomong sesuatu yang cukup... puitis.</p>
+        <p>"Lo kenapa natap gue begitu?"</p>
+        <p>"Lagi mikir."</p>
+        <p>"Mikir apa?"</p>
+        <p>"Mikir kenapa lo nggak pernah ngomong sebanyak ini waktu hari pertama."</p>
+        <p>Dia mendengus—setengah tawa. "Hari pertama lo masih pengen kabur. Ngapain gue buang tenaga."</p>
+        <p>"Sekarang?"</p>
+        <p>"Sekarang lo udah terima nasib. Plus lo bantuin Yudo dan Siska. Itu..." Dia berhenti.</p>
+        <p>"Itu apa?"</p>
+        <p>"Cepet. Biasanya pemilik baru butuh seminggu buat peduli sama drama romance hantu. Lo cuma butuh dua hari."</p>
+        <p>Gue nyengir. "Itu pujian kan?"</p>
+        <p>"Jangan GR."</p>
+        <p>Tapi dia nyengir balik. Sedikit banget. Tapi ada.</p>
+
+        <p>Pukul sepuluh malam, antrean mulai berkurang. Gue manfaatkan jeda buat minum teh yang udah dingin dan ngemil kerupuk sisa Mbah Kromo.</p>
+        <p>"Bos Muda." Mbah Kromo mendekat dengan wajah serius—jarang banget dia begini. Biasanya senyum melulu sambil minta receh. "Ada apa?"</p>
+        <p>"Aku denger kabar buruk." Dia naik ke kursi di sebelah gue. "Tadi siang, sebelum maghrib, aku main ke alun-alun. Di sana ada pertemuan nggak resmi. Makhluk-makhluk dari wilayah perbatasan ngumpul."</p>
+        <p>"Ngumpul kenapa?"</p>
+        <p>"Proyek mal Grand Kencana. Ternyata nggak cuma pohon Bu Marni yang terancam." Dia merendahkan suaranya. "Jembatan tempat Yudo jagain juga masuk area yang mau ditimbun. Pohon beringin Siska juga di tepi area pembangunan. Kalau proyeknya meluas, semua—portal ini, pohon-pohon, jembatan, bahkan pemakaman kecil di ujung jalan—bisa lenyap."</p>
+        <p>Gue meneguk ludah. "Seberapa besar proyek ini?"</p>
+        <p>"Raksasa. Apartemen, mal, pusat perbelanjaan. Mereka nggak cuma mau tanah kosong. Mereka mau semuanya."</p>
+        <p>"Dan pemiliknya?"</p>
+        <p>"Damar Wicaksono. Anak dari keluarga Wicaksono Group. Developer properti terbesar di kota." Mbah Kromo memainkan receh di sakunya. "Dia yang pegang kendali. Dia yang ngasih perintah tebang pohon, timbun jembatan, gusur semuanya."</p>
+        <p>Damar Wicaksono. Nama yang udah disebut Pak Notaris waktu gue coba jual warung. Nama yang bikin surveyor-surveyor mereka "bermasalah" di lahan ini.</p>
+        <p>"Gue harus ketemu dia."</p>
+        <p>"APA?!" Mbah Kromo hampir jatuh dari kursi. "Jangan gegabah, Bos Muda. Dia manusia biasa. Dia nggak tau soal dunia kita. Tapi instingnya tajam. Dia nggak bakal mundur cuma karena dimintai tolong baik-baik."</p>
+        <p>"Siapa yang bilang gue mau minta tolong baik-baik?" Gue berdiri. "Gue mau liat sendiri siapa orang yang ngancem tempat ini. Gue mau ngerti dulu apa motivasinya."</p>
+        <p>"Motivasinya uang, Bos. Kayak developer kebanyakan."</p>
+        <p>"Orang nggak selalu sesederhana itu."</p>
+        <p>Mbah Kromo menghela napas. "Kamu mirip nenekmu. Dia juga selalu bilang gitu."</p>
+
+        <p>Besok siangnya, gue berdiri di depan gedung Wicaksono Group. Gedungnya modern. Kaca-kaca gelap. Lobi dengan lantai marmer dan resepsionis yang senyumnya udah dilatih. Bedanya sama kantor notaris Pak Budi kayak beda galaksi.</p>
+        <p>Gue pake kemeja paling rapi, celana bahan, dan flat shoes yang udah agak kusam tapi masih layak. Rambut gue ikat ekor kuda. CV gue—yang udah diedit Baskara—ada di tas, tapi gue nggak yakin bakal gue pake. Hari ini gue bukan mau ngelamar kerja.</p>
+        <p>"Saya ada janji dengan Pak Damar Wicaksono," gue bilang ke resepsionis. Padahal nggak ada janji. Gue cuma main sodor.</p>
+        <p>"Atas nama?"</p>
+        <p>"Rani Kusuma Wardani. Pemilik Warung Bu Jum, Jalan Kenanga 14."</p>
+        <p>Resepsionis ngetik sesuatu. Wajahnya berubah sedikit pas baca nama "Jalan Kenanga 14". Dia inget. Semua orang di perusahaan ini pasti tau tentang lahan "bermasalah" itu.</p>
+        <p>"Saya cek dulu, Mbak. Mohon tunggu."</p>
+        <p>Gue duduk di sofa lobi yang empuk. Jantung gue deg-degan, tapi gue berusaha tenang. Paling nggak gue ditolak di lobi, gue pulang. Tapi setidaknya gue nyoba.</p>
+        <p>Lima menit kemudian— "Mbak Rani?" Seorang perempuan berseragam rapi mendekat. "Pak Damar bersedia menemui. Silakan ikut saya."</p>
+        <p>Gue terkejut. Dia... mau? Gue ngikutin perempuan itu ke lift, naik ke lantai 12, melewati koridor dengan karpet tebal dan lukisan mahal di dinding. Semuanya berbau uang. Dan di ujung koridor, sebuah pintu terbuka.</p>
+        <p>Damar Wicaksono. Dia berdiri di belakang mejanya, senyum ramah terpampang di wajah. Usianya mungkin 27. Rambutnya rapi, kemeja putih dengan lengan digulung, jam tangan yang kelihatan mahal. Wajahnya ganteng—jenis ganteng hasil perawatan dan genetik bagus. Tapi yang paling menarik adalah matanya. Di balik keramahan itu, ada sesuatu yang tajam. Sesuatu yang menghitung.</p>
+        <p>"Mbak Rani!" Dia menyambut dengan tangan terbuka. "Akhirnya kita ketemu. Saya sudah dengar banyak tentang warung di Jalan Kenanga."</p>
+        <p>"Banyak? Maksudnya?"</p>
+        <p>"Surveyor saya pulang dengan cerita-cerita menarik." Dia terkekeh. "Silakan duduk. Mau minum apa? Kopi? Teh?"</p>
+        <p>"Air putih saja."</p>
+        <p>Dia memberi isyarat ke asistennya, lalu duduk di kursinya. Di belakangnya, jendela besar memperlihatkan pemandangan kota dari ketinggian. Tapi yang menarik perhatian gue adalah sesuatu di meja samping. Blueprint. Gambar teknik dengan logo "Grand Kencana".</p>
+        <p>"Jadi," Damar menyatukan jari-jarinya, "apa yang bisa saya bantu, Mbak Rani?"</p>
+        <p>Gue narik napas. "Saya ingin tahu lebih banyak tentang proyek Grand Kencana. Dan kenapa lahan saya... dikecualikan dari pembebasan."</p>
+        <p>Damar tersenyum. Senyum yang dikendalikan dengan baik. "Jujur? Karena lahan Anda... rumit. Surveyor kami selalu mengalami gangguan di sana. Kompas tiba-tiba error, GPS berputar-putar, bahkan ada yang pulang dengan demam tiga hari." Dia memiringkan kepala. "Beberapa orang di kantor saya percaya lahan Anda 'angker'. Tapi saya nggak percaya begituan. Saya lebih percaya pada data. Dan data mengatakan: lahan Anda tidak bisa kami sentuh untuk sementara waktu."</p>
+        <p>"Tapi proyeknya tetap jalan?"</p>
+        <p>"Tentu. Kami sudah mengantongi semua izin. Tinggal eksekusi. Dalam dua minggu ke depan, semua lahan di radius 500 meter dari lokasi sudah harus clear."</p>
+        <p>Termasuk pohon Bu Marni. Jembatan Yudo. Pohon beringin Siska. Pemakaman kecil. Portal.</p>
+        <p>"Satu pertanyaan lagi," gue memberanikan diri. "Motivasi Bapak apa? Kenapa proyek ini harus sebesar ini?"</p>
+        <p>Senyum Damar berubah tipis. "Motivasi? Tentu saja bisnis. Profit. Pertumbuhan ekonomi daerah. Tapi kalau Mbak Rani mau jawaban personal..." Dia menyandarkan punggung. "Saya anak pertama di keluarga ini. Ayah saya membangun grup ini dari nol. Ekspektasi ke saya... tinggi. Proyek Grand Kencana adalah pembuktian. Bahwa saya bisa. Bahwa saya layak."</p>
+        <p>Gue mengenali nada itu. Nada seseorang yang berusaha membuktikan diri. Persis seperti... gue. "Dan harga yang harus dibayar?"</p>
+        <p>"Harga?"</p>
+        <p>"Pohon-pohon yang ditebang. Tempat-tempat yang digusur. Makhluk—maksud saya, warga yang tinggal di sana."</p>
+        <p>Damar menatap gue dengan rasa ingin tahu. "Mbak Rani peduli sekali dengan pohon dan jembatan tua?"</p>
+        <p>"Peduli. Karena itu bagian dari sejarah."</p>
+        <p>Dia tertawa kecil. "Romantis. Tapi bisnis nggak bisa berjalan dengan romantisme, Mbak. Ada kompromi. Ada harga yang harus dibayar. Nanti kami akan tanam pohon baru di area mal. Jembatan baru. Yang lebih modern."</p>
+        <p>"Pohon baru bukan pohon yang sama. Jembatan baru bukan yang sama."</p>
+        <p>"Itu benar." Damar berdiri, berjalan ke arah jendela. "Tapi perubahan nggak bisa dihindari. Tinggal bagaimana kita meresponsnya."</p>
+        <p>Gue ikut berdiri. "Dan kalau ada orang yang merespons dengan melawan?"</p>
+        <p>Damar menoleh. Ada ketertarikan di matanya sekarang. "Mbak Rani berniat melawan?"</p>
+        <p>"Tergantung."</p>
+        <p>"Tergantung apa?"</p>
+        <p>"Tergantung apakah saya bisa tidur nyenyak kalau saya nggak melawan."</p>
+        <p>Ada jeda. Damar menatap gue dengan ekspresi yang sulit dibaca. "Saya suka cara berpikir Mbak Rani." Dia tersenyum lagi—kali ini lebih tipis, lebih asli. "Jarang ada orang yang seterbuka ini di depan saya. Kebanyakan cuma menjilat. Mbak Rani beda."</p>
+        <p>"Saya cuma bilang apa yang saya pikir."</p>
+        <p>"Itu yang saya suka." Dia berjalan ke mejanya, mengambil sesuatu. Kartu nama. "Ini kontak pribadi saya. Kalau Mbak Rani mau diskusi lagi—atau mungkin makan malam—saya terbuka."</p>
+        <p>Gue terima kartu namanya. "Makan malam?"</p>
+        <p>"Bukan kencan. Diskusi. Tentang pohon. Tentang jembatan. Tentang kenapa Mbak Rani begitu peduli." Dia tersenyum. "Saya penasaran."</p>
+        <p>Gue memasukkan kartu nama itu ke saku. "Saya pertimbangkan."</p>
+        <p>"Silakan. Saya nggak ke mana-mana."</p>
+        <p>Gue berjalan ke pintu. Tapi sebelum keluar, gue berhenti. "Pak Damar."</p>
+        <p>"Ya?"</p>
+        <p>"Proyek ini memang penting buat Bapak. Tapi buat beberapa... warga... ini satu-satunya yang mereka punya."</p>
+        <p>Damar menatap gue. Senyumnya masih ada, tapi di baliknya—sekilas—ada sesuatu yang lain. Keraguan? Atau rasa penasaran yang lebih dalam? "Sampai jumpa, Mbak Rani."</p>
+        <p>Gue keluar dari ruangan itu dengan jantung berdebar kencang. Pertemuan barusan berjalan... baik. Terlalu baik. Damar nggak kayak musuh. Dia kayak seseorang yang bisa diajak ngomong. Tapi itulah yang berbahaya.</p>
+
+        <p>Sorenya, gue balik ke warung lebih cepat. Sampai di depan, gue berhenti. Ada motor parkir di depan. Motor matic merah yang gue kenal banget. Sarah.</p>
+        <p>Gue liat jam. Setengah enam sore. Dia bilang mau datang jam enam. Tapi dia datang lebih awal.</p>
+        <p>"RAN!" Sarah muncul dari dalam warung, wajahnya campur antara khawatir dan marah. "Lo di mana aja?! Gue nunggu dari tadi. Warungnya kosong. Tapi gue denger suara-suara dari dalem—kayak orang ngomong banyak banget. Gue masuk, nggak ada siapa-siapa. Tapi SUARANYA ADA."</p>
+        <p>Jantung gue hampir copot. "Suara apa?" tanya gue pura-pura bego.</p>
+        <p>"Suara kayak... kayak orang lagi antri. Ribut. Ada yang bilang 'saya dulu, saya lebih dulu'. Tapi sumpah, nggak ada orang di dalem!" Mata Sarah melebar. "Lo jangan bilang warung ini..."</p>
+        <p>"Enggak. Nggak mungkin. Mungkin lo kecapekan, Sar."</p>
+        <p>"Gue nggak capek. Gue tidur 8 jam semalem." Dia mendekat, menatap gue tajam. "Ran, dua minggu terakhir lo aneh. Lo ngilang. Susah dihubungin. Dan sekarang lo jagain warung sendirian tiap malem. Ada apa sih sebenernya?"</p>
+        <p>Gue nggak bisa jawab. Di belakang Sarah, dari arah dalam warung, gue liat Mbah Kromo ngintip dari balik pintu gudang. Dia kasih isyarat panik. Portal udah hampir buka. Jangan sampe dia masih di sini.</p>
+        <p>"Sarah, kita ngobrol di luar aja ya. Sini, gue traktir bakso."</p>
+        <p>"Bakso? Lo ngajak gue bakso setelah dua minggu ngilang?"</p>
+        <p>"Bakso plus es teh manis. Double."</p>
+        <p>Sarah menatap gue curiga. Tapi akhirnya dia mengalah. "Oke. Tapi lo jelasin semuanya. Dan jangan bohong."</p>
+        <p>Gue melirik ke dalam warung. Mbah Kromo ngasih jempol—tapi gue tau ini cuma penundaan. Sarah nggak bakal berhenti sampai tau semuanya. Dan waktunya semakin sempit.</p>
+
+        <p>Malamnya, di loket, gue cerita ke Baskara tentang pertemuan dengan Damar.</p>
+        <p>"Lo ngapain datengin dia?!" suaranya lebih keras dari biasanya. "Itu berbahaya, Rani. Dia bukan orang yang bisa diajak kompromi!"</p>
+        <p>"Dia justru terlihat reasonable. Dia ngasih gue kartu nama. Dia ngajak makan malam."</p>
+        <p>"Makan malam?" Mata Baskara menyipit. "Dia ngajak lo kencan?"</p>
+        <p>"Bukan kencan. Diskusi."</p>
+        <p>"Itu dalih." Baskara menghela napas kasar. "Lo nggak ngerti. Damar Wicaksono itu punya reputasi. Dia charming, dia ramah, dia bikin semua orang ngerasa spesial. Tapi di belakang, dia tetep pebisnis. Dia nggak bakal mundur cuma karena lo minta baik-baik."</p>
+        <p>"Terus kita harus gimana? Nunggu buldoser dateng?"</p>
+        <p>"Kita perkuat pertahanan hukum. Sertifikat tanah pusaka—itu kunci. Kita perlu validasi dari ahli. Kalau kita bisa buktiin bahwa tanah ini punya nilai sejarah yang dilindungi, proyek mereka bisa dihentikan."</p>
+        <p>"Lo selalu ngomongin ahli. Di mana kita nyari ahli itu?" Baskara diam. "Di mana, Kara?"</p>
+        <p>"Dulu..." Dia menatap meja. "Dulu ada satu orang. Arkeolog yang spesialisasi budaya lokal. Dia teman Bu Jum. Dia tau tentang portal ini. Tapi dua tahun lalu dia pindah, nggak ninggalin kontak."</p>
+        <p>"Namanya?"</p>
+        <p>"Profesor Subiakto. Tapi nyari dia kayak nyari..."</p>
+        <p>"...hantu?"</p>
+        <p>Baskara mendengus. "Lucu."</p>
+        <p>Gue berdiri. "Kita harus nyari. Nggak ada pilihan lain. Kalau lo tau di mana dia terakhir, kita mulai dari situ."</p>
+        <p>"Mantan asistennya masih ada. Di museum kota. Tapi dia nggak bakal mau ngomong sembarangan."</p>
+        <p>"Kenapa?"</p>
+        <p>"Karena dia nggak percaya sama dunia kita. Dia pikir profesornya agak... sinting."</p>
+        <p>"Perfect. Sama kayak gue dulu."</p>
+        <p>Baskara menatap gue. Ada sesuatu di matanya—campuran antara khawatir dan sesuatu yang lain. "Lo beneran mau ngelakuin ini semua?"</p>
+        <p>"Gue udah terlanjur di sini, Kara. Udah telat buat mundur."</p>
+        <p>Dia menghela napas. "Baik. Besok lo ke museum, temuin asistennya. Sementara gue di sini, ngurusin Bu Marni."</p>
+        <p>"Deadline Bu Marni besok."</p>
+        <p>"Gue tau."</p>
+        <p>"Kita harus cepet."</p>
+        <p>"Gue tau."</p>
+        <p>"Dan lo jangan ngomong 'gue tau' lagi."</p>
+        <p>Dia tersenyum tipis. "Gue tau."</p>
+        <p>Gue lempar pulpen ke arahnya. Dia nangkep dengan satu tangan, tanpa ngeliat. Refleks bagus.</p>
+
+        <p>Pukul dua pagi, gue duduk sendirian di meja kerja. Sebagian besar makhluk udah pulang. Mbah Kromo udah nggak kelihatan. Baskara lagi di luar, ngecek sesuatu di sekitar portal. Gue ngeluarin kartu nama Damar dari saku. Damar Wicaksono. Project Director. Wicaksono Group. Di baliknya, dia nulis tangan: "Untuk diskusi. Atau sekadar makan malam. Hubungi kapan saja."</p>
+        <p>Gue tatap kartu itu lama. Seseorang yang charming. Ramah. Tapi dengan proyek yang bisa menghancurkan semuanya. Apa gue bisa ngegunain pendekatan personal? Meyakinkan dia bahwa ada hal-hal yang lebih penting dari profit dan pembuktian diri? Atau gue cuma naif?</p>
+        <p>Gue masukkan lagi kartu itu. Besok gue harus ke museum, nyari jejak Profesor Subiakto. Besok gue harus nolongin Bu Marni. Besok gue harus menghindari Sarah yang makin curiga. Tapi malam ini... Gue ngelipat tangan di meja. Capek. Tapi anehnya, lebih puas dari hari-hari gue sebagai pengangguran. Setidaknya sekarang gue punya tujuan. Meskipun tujuannya absurd, mustahil, dan deadline-nya besok.</p>
+    </div>
+
+    <div class="page-number">3</div>
+
+    <!-- ================= BAB 4 ================= -->
+    <div class="novel-text">
+        <div class="chapter-title">BAB 4 — Rapat Darurat (yang Sayangnya Beneran Ada)</div>
+
+        <p>Gue nggak pernah nyangka bakal ngadain rapat di umur 24 tahun. Apalagi rapat yang pesertanya include kuntilanak yang nangis di pojokan, tuyul aktivis yang bawa poster protes, genderuwo setinggi dua meter yang duduk selonjoran di lantai karena kursinya nggak muat, dan wewe gombel yang masih menggendong anak asuhnya sambil ikut rapat. Tapi ini kenyataan gue sekarang.</p>
+        <p>"TERTIB! TERTIB!" Mbah Kromo naik ke atas meja, mukulin permukaan kayu pake sandal jepit. Suaranya nyaring tapi tenggelam sama riuh rendah ruangan. "INI RAPAT DARURAT, BUKAN PASAR!"</p>
+        <p>Nggak mempan. Ruangan loket yang biasanya cuma muat untuk antrean sekarang penuh sesak. Makhluk-makhluk gaib dari berbagai penjuru kecamatan berdesakan—beberapa duduk di lantai, beberapa melayang di langit-langit, dan satu genderuwo—Yudo—terpaksa berdiri di pojokan sambil merunduk karena tanduknya nyangkut di balok atap.</p>
+        <p>"SAYA DULU! POHON SAYA BESOK DITEBANG!" teriak Bu Marni dari barisan depan, rambutnya makin berantakan dari biasanya.</p>
+        <p>"POHON LO BELUM APA-APA! JEMBATAN GUE MAU DITIMBUN MINGGU DEPAN!" balas Yudo, suaranya menggelegar.</p>
+        <p>"KALIAN SEMUA EGOIS! GIMANA NASIB ANAK-ANAK TERLANTAR KALAU PORTAL HANCUR?!" Mintarsih ikut teriak sambil menggendong anak asuhnya yang—ajaibnya—tetep tidur pulas di tengah kekacauan ini.</p>
+        <p>Togog si tuyul aktivis naik ke pundak Yudo tanpa izin. "INI SEMUA KARENA PEMERINTAH—eh, maksudnya, PENGELOLA LOKET SEBELUMNYA! HARUSNYA DARI DULU KITA PUNYA SERTIFIKAT PERLINDUNGAN!"</p>
+        <p>"Jangan nyalahin Bu Jum!" Suara Mbah Kromo melengking.</p>
+        <p>"Siapa yang nyalahin? Saya cuma bilang faktanya!"</p>
+        <p>"FAKTANYA LO BELUM BAYAR IURAN BULANAN!"</p>
+        <p>"IURAN BUAT APA? LOKET INI AJA KAYA KAPAL PECAH!"</p>
+        <p>Keributan makin menjadi. Siska si kuntilanak muda udah mulai nangis di bahu kekasihnya, Yudo, yang masih berusaha berdiri seimbang dengan Togog di pundaknya. Broto dan Weni duduk di sudut, bergandengan tangan, wajahnya kosong—mereka masih shock kehilangan Dimas dan sekarang harus menghadapi ancaman penggusuran juga.</p>
+        <p>Gue berdiri di depan, di belakang meja yang gue jadiin podium darurat. Di samping gue, Baskara melipat tangan, mukanya kayak batu. Dia belum ngomong sepatah kata pun sejak rapat dimulai.</p>
+        <p>"Gue nggak bisa handle ini," bisik gue ke dia.</p>
+        <p>"Lo yang mulai rapatnya. Lo yang selesaiin."</p>
+        <p>"Gue mulai karena situasinya darurat, bukan karena gue tau caranya!"</p>
+        <p>"Belajar."</p>
+        <p>"Satu lagi lo bilang 'belajar', gue lempar lo ke antrean."</p>
+        <p>Baskara menoleh, dan—sial—sudut bibirnya naik. "Coba aja."</p>
+        <p>Gue narik napas dalam-dalam. Baik. Kalau dia nggak mau bantuin, gue yang ambil alih. Ini warung gue sekarang. Portal gue. Masalah gue. Gue naik ke kursi, lalu ke meja—ngikutin gaya Mbah Kromo. Keseimbangan gue nggak stabil, tapi setidaknya gue lebih tinggi dari semua orang sekarang.</p>
+        <p>"SEMUANYA! DIAM!" Ruangan langsung sunyi. Bukan karena wibawa gue. Tapi karena gue hampir jatuh dari meja dan Baskara refleks megangin kaki gue. Pemandangan itu—cucu Bu Jum yang berdiri di atas meja sambil dipegangin penjaga portal—cukup absurd untuk bikin semua orang berhenti teriak.</p>
+        <p>"Oke." Gue tarik napas lagi. "Terima kasih. Sekarang kita akan rapat dengan tertib. Saya—Rani Kusuma Wardani—sebagai pemilik baru, akan memimpin rapat ini."</p>
+        <p>"Sejak kapan lo jadi pemilik?!" protes Togog dari pundak Yudo.</p>
+        <p>"Sejak tiga hari lalu. Ada yang mau protes?"</p>
+        <p>Togog membuka mulut, tapi Mbah Kromo udah duluan nimpuk dia pake sandal jepit. Kena di dahi. Togog hampir jatuh dari pundak Yudo. "Satu lagi protes, sandal satunya gue lempar!" ancam Mbah Kromo.</p>
+        <p>"KOK KERAS BANGET SIH MBAH! KAN CUMA NANYA!"</p>
+        <p>"INI BUKAN SESI TANYA JAWAB!"</p>
+        <p>Gue berdehem keras. "Sesi tanya jawab nanti di akhir. Sekarang, tolong semua perwakilan maju ke depan. Satu per satu. Sampaikan situasi wilayahnya."</p>
+        <p>Bu Marni langsung maju duluan—melayang, tentu saja, karena dia nggak punya kaki. "Saya duluan. Pohon kenari di Jalan Flamboyan III. Besok kontraktor datang. Saya udah tinggal di situ 43 tahun. Saya nggak mau pindah."</p>
+        <p>Yudo maju berikutnya, Togog masih di pundaknya karena udah nyaman di situ. "Jembatan di perbatasan kecamatan. Tempat saya jagain udah 60 tahun. Warisan keluarga. Kalau ditimbun, saya nggak tau harus ke mana."</p>
+        <p>"Pohon beringin di taman kota," suara Siska pelan. "Katanya mau dibangun lapangan parkir."</p>
+        <p>"Pemakaman kecil di ujung jalan," Broto angkat suara. "Itu tempat tinggal tiga pocong dan dua genderuwo sepuh. Mereka nggak bisa kemana-mana."</p>
+        <p>Gue nyatet semua. Satu per satu. Tangan gue gemeteran dikit, tapi gue terus nulis. Di kepala gue, peta kecamatan mulai terbentuk—setiap tempat yang terancam, setiap penghuni yang bergantung.</p>
+        <p>"Ini semua satu penyebab." Baskara akhirnya buka suara. Dia nggak naik ke meja, tapi suaranya dalam dan berat, bikin semua orang diem. "Proyek Grand Kencana. Developer Wicaksono Group. Dipimpin Damar Wicaksono."</p>
+        <p>"Siapa dia? Manusia?" tanya Bu Marni.</p>
+        <p>"Manusia. Tapi punya kuasa atas alat-alat berat, surat izin, dan uang."</p>
+        <p>"Kalau cuma manusia, kenapa nggak kita takut-takutin aja?!" usul Togog semangat. "Saya bisa masukin celengan dia, bikin dia bangkrut receh-demi-receh!"</p>
+        <p>"Nggak akan mempan," potong Mbah Kromo. "Dia developer besar. Uangnya bukan di celengan. Di bank. Dan kita nggak bisa sentuh bank."</p>
+        <p>"Kenapa?"</p>
+        <p>"Karena bank ada CCTV. Dan tuyul kelihatan di CCTV—pernah ada kasus di Surabaya, tuyul maling receh di bank, ketangkep, viral. Memalukan."</p>
+        <p>Ruangan riuh lagi. Kali ini diskusi soal taktik—mulai dari yang masuk akal sampai yang absurd total. Ada yang ngusulin demo besar-besaran di depan kantor Damar (tapi Bu Marni ngingetin bahwa manusia nggak bisa liat mereka kecuali malam hari dan itupun nggak semua). Ada yang ngusulin sabotase alat berat (tapi Yudo bilang itu terlalu berbahaya dan bisa nyakiti manusia). Ada juga yang ngusulin dampar kutukan massal (tapi Mintarsih protes karena "itu melanggar kode etik makhluk gaib").</p>
+        <p>"KITA LAGI DARURAT, NGOMPONGIN KODE ETIK!" Togog hampir loncat dari pundak Yudo.</p>
+        <p>"KODE ETIK ITU YANG MEMBEDAKAN KITA DARI HANTU-HANTU LIAR!" balas Mintarsih.</p>
+        <p>"EMANG BEDANYA APA?!"</p>
+        <p>"HANTU LIAR NGAKUTUK ORANG! KITA JUJUR!"</p>
+        <p>Rapat hampir chaos lagi. Tapi sebelum gue bisa turun tangan, pintu loket tiba-tiba kebuka dengan keras. Semua kepala menoleh. Yang masuk bukan makhluk gaib. Tapi Sarah.</p>
+        <p>"SARA?!" Gue hampir jatuh dari meja. Baskara cepat-cepat megangin kaki gue lagi—tapi gue bisa liat tangannya sendiri gemetar dikit.</p>
+        <p>"Ran..." Mata Sarah membelalak, ngeliatin seluruh ruangan. Kuntilanak melayang. Genderuwo di pojokan. Tuyul di pundak genderuwo. Wewe gombel gendong anak. "Ini... ini..."</p>
+        <p>"Sarah, dengerin dulu—"</p>
+        <p>"LO KERJA DI SINI?!"</p>
+        <p>"Bukan kerja, ini—"</p>
+        <p>"INI PENUH HANTU! DAN LO SANTAI AJA DI ATAS MEJA?!"</p>
+        <p>"Sara, gue bisa jelasn—"</p>
+        <p>"JELASIN APA?! JELASIN KENAPA LO NGILANG DUA MINGGU?! JELASIN KENAPA WARUNG INI ANEH?! JELASIN KENAPA—" Sarah berhenti. Matanya ketemu mata Bu Marni, yang masih melayang dengan rambut nutupin setengah muka. "Itu... itu kuntilanak..."</p>
+        <p>"Saya Bu Marni," sapa Bu Marni, mencoba ramah. Tangannya terulur untuk salaman. Sarah mundur dua langkah. "Nggak. Nggak, nggak, nggak."</p>
+        <p>"Sarah, tenang—"</p>
+        <p>"LO SURUH GUE TENANG?! DI DEPAN GUE ADA KUNTILANAK, TUYUL, DAN GENDERUWO—DAN LO SURUH GUE TENANG?!"</p>
+        <p>"Secara teknis, saya bukan genderuwo biasa," Yudo angkat suara. "Saya genderuwo penjaga jembatan. Beda klan."</p>
+        <p>"DIAM! LO! YANG! GEDE!" Yudo diem. Kena mental.</p>
+        <p>Gue turun dari meja—Baskara bantuin, tangannya nyenggol pinggang gue sekilas—dan jalan pelan ke arah Sarah. "Sarah, lo sahabat gue. Satu-satunya. Gue nggak bohong waktu bilang itu. Cuma... ada hal-hal yang gue nggak bisa jelasin dulu."</p>
+        <p>"Ini jelas-jelas hal yang lo nggak bisa jelasin, Ran!" Sarah nunjuk sekeliling. "Lo ngurusin hantu! Lo—lo kayak... kayak pawang hantu atau apa?!"</p>
+        <p>"Aku lebih ke... customer service."</p>
+        <p>"Itu lebih aneh! Hantu punya keluhan?!"</p>
+        <p>"Banyak. Lo mau tau? Hari ini aja gue nerima keluhan soal upah minimum regional tuyul."</p>
+        <p>Togog langsung nyamber dari kejauhan. "DIA BENER! SAYA KORBAN! SUDAH 200 TAHUN NGGAK DAPAT! TANYAKAN!"</p>
+        <p>Sarah menatap Togog. Menatap gue. Menatap Togog lagi. Mukanya campuran antara takut, bingung, dan marah. "Ini kenapa lo temenin gue, Ran? Kenapa lo jadi kayak gini?"</p>
+        <p>Gue diem. Pertanyaan Sarah sederhana tapi menusuk. Kenapa gue berubah? Kenapa gue nggak kayak dulu—pengangguran biasa yang galau soal masa depan, bukannya pemilik warung yang ngurusin kuntilanak dan genderuwo?</p>
+        <p>"Karena ini pilihan gue," jawab gue akhirnya. "Bukan paksaan. Bukan kebetulan. Pilihan."</p>
+        <p>"Lo milih ngurusin hantu daripada cari kerja normal?!"</p>
+        <p>"Mereka bukan cuma hantu, Sarah. Mereka warga. Mereka punya kehidupan. Mereka butuh bantuan."</p>
+        <p>Sarah menatap gue lama. Terlalu lama. Gue bisa liat pikirannya bekerja—nyoba nyambungin semua titik, nyoba ngerti. "Apa lo bahagia di sini?" tanyanya akhirnya.</p>
+        <p>Pertanyaan yang nggak gue duga. "Gue..." gue mikir. Beneran mikir. "Gue capek. Gue pusing. Gue stres. Tapi... iya. Gue bahagia. Untuk pertama kalinya dalam delapan bulan, gue ngerasa... berguna."</p>
+        <p>Ada sesuatu di mata Sarah yang berubah. Kekhawatirannya masih ada, tapi juga ada penerimaan—enggan, setengah hati, tapi penerimaan. "Lo gila," katanya akhirnya. "Gue tau." "Kenapa lo nggak cerita dari awal?" "Karena lo nggak bakal percaya." "Lo bener." Sarah ngusap muka. "Gue masih setengah yakin ini mimpi. Tapi kalo ini mimpi, gue bakal bangun nanti. Jadi sementara ini..." Dia narik napas. "...gue terima dulu. Tapi lo harus janji satu hal."</p>
+        <p>"Apa?"</p>
+        <p>"Lo cerita semuanya. Nggak ada yang ditutup-tutupin. Mulai dari kenapa lo tiba-tiba bisa ngeliat hantu, sampe kenapa hantu-hantu ini butuh customer service."</p>
+        <p>"Ini bukan hantu—" Yudo mulai, tapi Siska sikut dia.</p>
+        <p>"Nanti." Gue menggamit tangan Sarah. "Nanti gue cerita. Tapi sekarang kita lagi ada rapat darurat. Proyek mal besar mau gusur tempat tinggal mereka. Lo mau bantuin dengerin?"</p>
+        <p>Sarah menatap ruangan lagi. Kali ini lebih tenang. Dia ngeliat Bu Marni yang matanya bengkak. Yudo yang merunduk di pojokan karena tanduknya. Mintarsih yang menggendong anak asuhnya. Broto dan Weni yang masih bergandengan tangan. "Lo beneran ngurusin mereka? Kayak... beneran?"</p>
+        <p>"Beneran."</p>
+        <p>Sarah diem sesaat. Terus dia narik kursi, duduk di pojokan, dan ngeluarin notes kecil dari tasnya. "Oke. Gue catet. Tapi nanti lo traktir gue bakso double."</p>
+        <p>"Deal."</p>
+        <p>Gue balik ke meja depan, kali ini nggak naik. Baskara menatap gue dengan ekspresi yang susah dibaca. "Apa?" tanya gue.</p>
+        <p>"Nggak nyangka lo bisa ngomong kayak tadi."</p>
+        <p>"Maksud lo?"</p>
+        <p>"Lo bilang ini pilihan lo. Lo bilang lo bahagia." Matanya menatap gue. "Itu... meyakinkan."</p>
+        <p>"Makasih. Itu pujian ya?"</p>
+        <p>"Observasi."</p>
+        <p>"Tentu saja."</p>
+        <p>Tapi sebelum gue bisa lanjut, Mbah Kromo udah balik mukulin meja pake sandal. "RAPAT DILANJUTKAN! YANG MASIH PUNYA USULAN, MAJU!"</p>
+
+        <p>Dua jam kemudian, rapat selesai dengan beberapa keputusan. Pertama: Bu Marni akan bertahan di pohonnya besok—secara harfiah. Dia, dibantu tiga pocong dari pemakaman, akan "menampakkan diri" ke kontraktor yang datang. Bukan untuk menakut-nakuti, tapi untuk memberi tahu bahwa pohon itu berpenghuni. Kalau kontraktor tetap nekat, mereka akan lanjut ke langkah berikutnya.</p>
+        <p>Kedua: Mbah Kromo dan Togog akan melakukan "operasi pengalihan"—menciptakan gangguan kecil di sekitar lokasi proyek supaya timeline pembangunan melambat. Gangguan kecil yang dimaksud adalah: alat berat yang tiba-tiba mogok, GPS yang error, dan material bangunan yang suka pindah tempat sendiri.</p>
+        <p>Ketiga: Rani—gue—akan menemui Damar Wicaksono lagi. Tapi kali ini bukan sebagai pemilik warung yang penasaran. Melainkan sebagai perwakilan warga yang meminta negosiasi.</p>
+        <p>"Lo yakin mau ketemu dia lagi?" Baskara menarik gue ke samping setelah rapat bubar. "Abis ini lo ketemu dia, terus apa?"</p>
+        <p>"Gue coba cari celah. Dia manusia reasonable. Mungkin ada kompromi."</p>
+        <p>"Atau mungkin dia cuma manfaatin lo buat informasi."</p>
+        <p>"Informasi apa? Dia nggak tau soal dunia kita."</p>
+        <p>"Justru itu. Lo bisa aja keceplosan." Baskara menghela napas. "Rani, gue udah tiga tahun jagain portal ini. Gue tau gimana caranya manusia kayak Damar bekerja. Mereka charming, mereka ramah, mereka bikin lo ngerasa spesial—tapi ujung-ujungnya mereka tetep ikutin blueprint."</p>
+        <p>"Nada lo kayak ngomongin mantan." Dia diem. Dan diamnya lebih keras dari kata-kata. "Kara?"</p>
+        <p>"Ini bukan soal mantan." Dia berbalik. "Ini soal lo yang terlalu polos."</p>
+        <p>"Gue nggak polos."</p>
+        <p>"Lo ngerasa Damar bisa diajak kompromi karena dia ketawa dan ngajak lo makan malam. Itu polos."</p>
+        <p>Gue melipat tangan. "Terus lo mau gue gimana? Nolak ajakan dia? Padahal itu satu-satunya akses yang gue punya buat masuk ke lingkaran dia?"</p>
+        <p>"Gue nggak nyuruh lo nolak. Gue cuma..." Dia berhenti. Tangannya ngepal. "Gue cuma nggak mau lo..."</p>
+        <p>"Nggak mau gue apa?"</p>
+        <p>"Nggak mau lo kecewa." Suaranya lebih pelan sekarang. Dan gue sadar—ini bukan soal Damar. Atau soal strategi. Ini soal Baskara yang takut. Takut gue kecewa karena percaya sama orang yang salah. Kayak... seseorang di masa lalunya.</p>
+        <p>"Lo pernah kecewa," gue nebak. "Sama seseorang. Manusia." Baskara nggak jawab. "Siapa?"</p>
+        <p>Dia masih diem. Tapi kali ini gue nunggu. Nggak maksa. Nggak mendesak. Cuma berdiri di situ, di pojokan warung yang remang-remang, nunggu dia siap.</p>
+        <p>"Nama dia Ratih." Suara Baskara lebih rendah dari biasanya. "Dia pemilik sebelumnya. Sebelum Bu Jum."</p>
+        <p>"Pemilik portal?"</p>
+        <p>"Pemilik semuanya. Warung, portal, tanggung jawab." Dia bersandar ke dinding. "Gue umur 19 waktu pertama kali jadi penjaga. Masih muda. Masih idiot. Ratih—dia umur 30. Udah jagain portal 10 tahun. Dia ajarin gue semuanya. Cara ngisi formulir. Cara nanganin keluhan. Cara ngomong sama makhluk-makhluk yang marah dan ketakutan." Dia berhenti. Matanya menerawang. "Gue jatuh cinta."</p>
+        <p>Jantung gue... berdetak lebih cepat. "Lo... sama Ratih?"</p>
+        <p>"Dia nggak pernah tau. Gue nggak pernah bilang. Gue pikir, suatu hari nanti. Tapi 'nanti' itu nggak pernah dateng." Dia menatap tangannya sendiri. "Suatu malam, dia bilang dia capek. Capek ngurusin portal. Capek hidup di antara dua dunia. Dia mau normal. Dia mau nikah, punya anak, punya kehidupan yang nggak melibatkan makhluk gaib."</p>
+        <p>"Dia pergi?"</p>
+        <p>"Dia pergi. Ninggalin portal. Ninggalin semua. Ninggalin..." Baskara berhenti lagi. "...gue."</p>
+        <p>Gue diem. Ruangan sunyi. Bahkan Mbah Kromo yang biasanya suka nyletuk di saat-saat nggak tepat, sekarang entah ada di mana.</p>
+        <p>"Sejak itu, gue tutup diri. Nggak mau deket sama manusia. Apalagi sama pemilik baru. Tapi..." Dia menatap gue. "Lo beda."</p>
+        <p>"Bedanya?"</p>
+        <p>"Lo nggak kabur. Lo di sini. Lo malah naik meja dan mimpin rapat." Dia tersenyum—sedih, tapi senyum. "Itu... sesuatu."</p>
+        <p>Gue nggak tau harus ngomong apa. Jantung gue masih berdetak aneh. Bukan karena Baskara baru cerita tentang mantan cintanya. Tapi karena dia bilang "lo beda" dengan nada yang bikin gue... Stop. Fokus. Rapat darurat. Proyek mal. Deadline.</p>
+        <p>"Gue harus ketemu Damar," gue bilang, lebih ke diri sendiri. "Bukan karena gue polos. Tapi karena gue harus coba semua cara."</p>
+        <p>"Gue tau."</p>
+        <p>"Dan gue butuh lo buat... jagain di belakang."</p>
+        <p>"Gue tau."</p>
+        <p>"Kara."</p>
+        <p>"Apa?"</p>
+        <p>"Makasih udah cerita."</p>
+        <p>Dia nggak jawab. Tapi matanya bilang cukup.</p>
+
+        <p>Sore itu, gue berdiri di depan kafe yang Damar pilih. Tempatnya nggak mewah—surprisingly. Kafe kecil di pojokan jalan, dengan taman belakang yang asri. Meja-meja kayu. Lampu-lampu kuning hangat. Musik akustik dari speaker yang volumenya pas. Damar udah duduk di meja sudut, ngeliatin menu. Waktu ngeliat gue datang, dia tersenyum.</p>
+        <p>"Mbak Rani! Tepat waktu. Saya kira bakal nunggu setengah jam."</p>
+        <p>"Kenapa? Saya kelihatan suka telat?"</p>
+        <p>"Nggak. Tapi biasanya lawan diskusi saya sengaja telat buat mainin power play." Dia tertawa kecil. "Silakan duduk. Mau pesan apa?"</p>
+        <p>"Amerikano. Panas."</p>
+        <p>Dia pesan ke pelayan, terus balik natap gue dengan tatapan yang—gue akui—nyaman. Damar tau cara bikin orang rileks. Itu bakat.</p>
+        <p>"Jadi," dia mulai, "apa yang mau Mbak Rani diskusikan? Tentang pohon? Tentang jembatan? Atau tentang kenapa warung Mbak selalu bikin surveyor saya pulang dengan cerita-cerita aneh?"</p>
+        <p>Gue narik napas. "Semuanya."</p>
+        <p>"Mulai dari?"</p>
+        <p>"Kenapa Bapak harus ngejar proyek ini secepat ini?"</p>
+        <p>Damar menyandarkan punggung. "Saya kira kita udah bahas ini. Pembuktian. Kepercayaan ayah. Semua itu."</p>
+        <p>"Tapi kenapa harus di lokasi ini? Masih banyak lahan kosong lain di kota."</p>
+        <p>"Lokasi ini strategis. Dekat dengan jalan utama. Dekat dengan pusat bisnis. Nilai tanahnya tinggi." Dia memiringkan kepala. "Tapi Mbak Rani pasti udah tau semua itu. Pertanyaan sebenarnya: kenapa Mbak Rani peduli?"</p>
+        <p>Gue mikir. Di kafe yang tenang ini, di depan Damar yang mendengarkan dengan penuh perhatian, hampir mudah buat jujur. Tapi gue nggak bisa jujur sepenuhnya. "Ada... warga," gue bilang hati-hati. "Mereka udah tinggal di sana puluhan tahun. Pohon-pohon itu rumah mereka. Jembatan itu warisan mereka. Pemakaman kecil itu..."</p>
+        <p>"Warga?" Damar memotong. "Dari data kami, hanya ada tiga KK yang masih bertahan di sekitar lokasi. Sudah kami dekati, sudah kami tawari ganti rugi. Dua setuju. Satu masih nego."</p>
+        <p>"Itu warga yang terlihat."</p>
+        <p>"Mbak Rani, kalau ada yang tidak terlihat, saya tidak bisa mencatatnya."</p>
+        <p>"Justru itu." Gue mencondongkan badan. "Bapak cuma mencatat yang terlihat. Tapi ada banyak yang tidak terlihat. Dan mereka juga punya hak."</p>
+        <p>Damar menatap gue. Lama. Matanya menyipit—bukan marah, tapi penasaran. "Mbak Rani ngomong seperti orang yang tahu sesuatu yang saya tidak tahu."</p>
+        <p>"Mungkin."</p>
+        <p>"Mungkin?" Dia tertawa. "Saya suka kejujuran Mbak. Sangat menyegarkan. Kebanyakan partner bisnis saya penuh dengan basa-basi."</p>
+        <p>"Saya bukan partner bisnis Bapak."</p>
+        <p>"Belum." Dia memajukan badannya. "Tapi kita bisa jadi partner. Saya serius. Mbak Rani punya sesuatu. Sesuatu yang membuat surveyor saya pulang ketakutan. Sesuatu yang membuat lahan itu bertahan sementara lahan lain sudah kami bebaskan. Saya tidak tahu apa itu, dan biasanya saya tidak suka ketidaktahuan. Tapi Mbak Rani..." Dia tersenyum. "Mbak Rani membuat ketidaktahuan itu menarik."</p>
+        <p>Gue nggak tau harus merespons apa. Di satu sisi, Damar seperti ngasih jalan—dia penasaran, dia terbuka. Di sisi lain, ada sesuatu di matanya yang mengingatkan gue pada kata-kata Baskara: "Mereka charming, ramah, tapi ujung-ujungnya tetep ikutin blueprint."</p>
+        <p>"Bagaimana kalau saya tunjukkan?" kata gue tiba-tiba. "Apa?" "Saya tunjukkan kenapa lahan itu... istimewa."</p>
+        <p>Damar mengangkat alis. "Mbak Rani mengundang saya ke warung?"</p>
+        <p>"Nanti malam. Setelah maghrib."</p>
+        <p>"Ini jebakan? Mbak Rani akan mengeroyok saya dengan warga yang tidak terlihat itu?"</p>
+        <p>Gue tersenyum. "Nggak. Saya cuma akan tunjukkan. Bapak bisa memutuskan sendiri setelahnya."</p>
+        <p>Damar menatap gue dengan intens. Ada rasa ingin tahu yang membara di matanya. Dan juga sesuatu yang lain—ketertarikan personal yang bikin gue sedikit nggak nyaman. "Baik." Dia mengulurkan tangan. "Malam ini. Setelah maghrib. Saya datang."</p>
+        <p>Gue menjabat tangannya. Genggamannya hangat. Kuat. "Sampai jumpa, Mbak Rani."</p>
+
+        <p>Malam itu, gue cerita ke Baskara tentang rencana gue. "LO NGUNDANG DIA KE PORTAL?!"</p>
+        <p>"Sshhht! Suara lo kenceng!"</p>
+        <p>"Tentu saja kenceng! Lo ngundang developer yang mau gusur tempat ini ke portal! Itu kayak... kayak ngundang rubah ke kandang ayam!"</p>
+        <p>"Analogi yang buruk."</p>
+        <p>"Tapi akurat!"</p>
+        <p>Gue duduk di meja, nyoba tenangin Baskara yang sekarang lagi mondar-mandir di depan gue. Mbah Kromo ngeliatin dari pojokan sambil makan kerupuk—kali ini kerupuk ikan, baunya amis.</p>
+        <p>"Kara, dengerin dulu. Damar bukan orang jahat. Dia cuma... nggak tau. Dia nggak tau apa yang sebenernya dipertaruhkan. Kalau gue bisa nunjukin ke dia—kalau dia bisa ngeliat sendiri—mungkin dia berubah pikiran."</p>
+        <p>"Atau mungkin dia malah makin yakin buat ngegusur! Lo pikir dia bakal peduli sama kuntilanak yang nangis? Sama genderuwo yang kehilangan jembatan? Dia developer! Dia peduli profit!"</p>
+        <p>"Lo nggak kenal dia."</p>
+        <p>"Lo juga baru ketemu dia dua kali!"</p>
+        <p>"Dan dalam dua kali itu, gue ngeliat seseorang yang berusaha membuktikan diri! Persis kayak..." gue berhenti.</p>
+        <p>"Kayak apa?"</p>
+        <p>"Kayak gue."</p>
+        <p>Baskara diem. "Dia anak pertama. Dia punya beban dari ayahnya. Dia ngambil proyek ini karena dia pikir ini satu-satunya cara buat diakui. Gue ngerti perasaan itu." Gue berdiri, mendekatinya. "Gue nggak bilang dia bakal langsung berubah. Tapi setidaknya... setidaknya dia berhak tau apa yang bakal dia hancurkan."</p>
+        <p>Baskara nggak jawab. Tapi gerakan mondar-mandirnya berhenti. "Lo yakin?" akhirnya dia bersuara.</p>
+        <p>"Nggak. Tapi gue harus coba."</p>
+        <p>Dia menghela napas panjang. "Ini kenapa gue benci pemilik baru. Mereka selalu punya ide-ide gila."</p>
+        <p>"Itu artinya lo setuju?"</p>
+        <p>"Itu artinya gue terlalu capek buat debat." Dia berbalik, jalan ke mejanya. "Tapi kalau Damar ngelakuin sesuatu yang bahaya—sekecil apapun—gue yang akan nyeret dia keluar."</p>
+        <p>"Siap."</p>
+        <p>"Dan lo yang akan beresin drama-drama selanjutnya."</p>
+        <p>"Sejak kapan gue nggak beresin drama?"</p>
+        <p>Dia mendengus. Hampir ketawa. "Ada benarnya."</p>
+        <p>Mbah Kromo, dari pojokan, tiba-tiba bersuara: "Kalau udah selesai debat ala pasangan baru, ada yang mau kasih receh? Hari ini aku belum dapet jatah."</p>
+        <p>Gue dan Baskara kompak: "MBAH, DIEM."</p>
+        <p>Mbah Kromo cekikikan. "Kalian makin kompak. Aku suka."</p>
+
+        <p>Tepat pukul tujuh malam, Damar Wicaksono tiba di Warung Bu Jum. Dia datang sendiri. Tanpa asisten. Tanpa bodyguard. Cuma pake kemeja polo santai dan celana chino. Di tangannya ada map—mungkin berisi dokumen proyek.</p>
+        <p>"Mbak Rani." Dia tersenyum, ngeliatin warung dari luar. "Sederhana. Tapi punya... aura."</p>
+        <p>"Bapak bisa ngerasain aura?"</p>
+        <p>"Tidak. Tapi tempat ini bikin saya waspada. Mirip seperti waktu saya masuk ruangan ayah saya untuk pertama kalinya." Dia tertawa kecil. "Silakan tanya kenapa."</p>
+        <p>"Kenapa?"</p>
+        <p>"Karena saya tahu ada sesuatu yang lebih besar dari yang terlihat."</p>
+        <p>Gue nggak jawab. Cuma ngasih isyarat buat ikut. Kami masuk ke warung, melewati dapur, dan berhenti di depan pintu gudang.</p>
+        <p>"Ini?" Damar memandang pintu kayu polos itu. "Sejujurnya, saya mengharapkan sesuatu yang lebih... dramatis."</p>
+        <p>"Bapak belum buka pintunya." Gue mendorong pintu gudang. Pintu itu terbuka—ringan, seperti biasanya. Lorong dengan obor biru kehijauan terbentang di depan. Damar menatap lorong itu. Wajahnya... berubah.</p>
+        <p>"Ini..." Dia melangkah mendekat. "Ini bukan gudang."</p>
+        <p>"Nggak."</p>
+        <p>"Ini... portal?"</p>
+        <p>"Saya lebih suka menyebutnya 'ruang administrasi'."</p>
+        <p>Damar menatap gue. Ada kekaguman di matanya, tapi juga—yang bikin gue waspada—ada kilatan lain. Kilatan yang gue kenali dari dunia korporat. Ketertarikan strategis.</p>
+        <p>"Mbak Rani," suaranya hampir berbisik, "apa yang barusan lo tunjukin ke gue?"</p>
+        <p>"Bapak bisa lihat sendiri."</p>
+        <p>Kami berjalan menyusuri lorong. Obor-obor berkedip waktu kami lewat. Damar terus memandang sekeliling, merekam semuanya. Dan ketika kami sampai di ruang loket—semua makhluk udah berkumpul. Bu Marni. Yudo. Siska. Togog. Mbah Kromo. Broto dan Weni. Mintarsih dengan anak asuhnya. Bahkan tiga pocong dari pemakaman ikut hadir, berdiri di sudut dengan postur lompatan yang aneh. Mereka semua diam. Menunggu.</p>
+        <p>Damar berdiri di mulut ruangan, menatap semuanya. "Halo," katanya—ke makhluk-makhluk itu. "Saya Damar."</p>
+        <p>Bu Marni maju duluan. "Saya Bu Marni. Pohon kenari di Jalan Flamboyan III. Besok Bapak yang akan tebang."</p>
+        <p>"Bapak yang akan timbun jembatan saya," tambah Yudo.</p>
+        <p>"Bapak yang akan bikin parkir di atas pohon saya," suara Siska kecil.</p>
+        <p>Damar menatap mereka satu per satu. Ekspresinya... susah dibaca. Bukan takut. Bukan marah. Lebih kayak... terpesona. "Jadi ini," dia berbisik. "Ini yang bikin surveyor saya pulang ketakutan."</p>
+        <p>"Kami tidak bermaksud menakut-nakuti," kata Mbah Kromo, melangkah maju. "Kami hanya menjaga tempat tinggal kami."</p>
+        <p>"Kalian... kalian semua tinggal di sini?"</p>
+        <p>"Di pohon. Di jembatan. Di pemakaman. Di sudut-sudut yang akan Bapak ratakan."</p>
+        <p>Damar menatap gue. "Mbak Rani..."</p>
+        <p>"Mereka warga yang tidak terlihat, Pak." Gue menatap dia balik. "Sekarang Bapak bisa lihat. Apa Bapak masih akan bilang mereka tidak tercatat?"</p>
+        <p>Damar membuka mulut—tapi sebelum dia bisa ngomong, Baskara muncul dari belakang. "Damar Wicaksono." Damar menoleh. Keduanya bertatapan. Baskara dengan postur tegang, Damar dengan rasa ingin tahu.</p>
+        <p>"Kita belum pernah ketemu," kata Baskara dingin. "Tapi saya tahu proyek Anda. Grand Kencana. Dan saya juga tahu..." Dia melempar map ke meja. "...bahwa Anda tidak punya hak legal atas tanah ini."</p>
+        <p>"Kenapa?"</p>
+        <p>"Karena tanah ini tanah pusaka. Terdaftar dalam catatan kolonial sebagai area konservasi budaya tak benda. Dan satu-satunya yang bisa membuktikan itu..." Baskara berhenti. "...adalah sertifikat tanah pusaka."</p>
+        <p>"Di mana sertifikat itu?"</p>
+        <p>"Di sini. Di warung ini. Tersimpan sejak 1947."</p>
+        <p>Damar menyilangkan tangan. "Kalau begitu, tunjukkan. Kalau memang ada, saya akan pertimbangkan untuk merevisi rencana proyek."</p>
+        <p>Baskara menatap gue. "Rani, lo tau di mana Bu Jum nyimpen sertifikatnya?"</p>
+        <p>Gue terdiam. Otak gue berputar keras. Sertifikat? Bu Jum nggak pernah ngomong soal—"Brankas," bisik gue tiba-tiba. "Di bawah meja kerja Bu Jum. Ada brankas kecil."</p>
+        <p>Gue dan Baskara langsung ke bekas meja Bu Jum—meja yang sekarang jadi meja kerja gue. Kami geser meja itu. Dan di bawahnya, tersembunyi di balik ubin yang longgar, ada brankas besi kecil.</p>
+        <p>"Kuncinya?" tanya Baskara. Gue mikir. Amplop dari Bu Jum. Surat wasiat. Nggak ada kunci. "Lo nggak punya kuncinya?" suara Baskara mulai panik. "Nggak! Bu Jum cuma ninggalin surat!"</p>
+        <p>Baskara menghela napas. "Baik. Dengan paksa." Dia ngambil sesuatu dari sakunya—sejenis koin kuno—dan menempelkannya ke brankas. Ada kilatan biru kecil. Klik. Brankas terbuka. Kami berdua menatap ke dalam. Kosong. "Hilang," bisik gue.</p>
+        <p>Sertifikat tanah pusaka—satu-satunya kunci hukum yang bisa melindungi portal dan seluruh wilayah gaib—hilang. Dan di belakang kami, Damar Wicaksono tersenyum tipis. "Sertifikat itu... kebetulan," katanya pelan, "baru saja saya dapatkan dari seorang kolektor. Kemarin."</p>
+        <p>Seluruh ruangan sunyi. "Saya tidak tahu isinya waktu itu. Tapi sekarang..." Dia menatap gue. "...saya tahu kenapa kolektor itu menyimpannya rapat-rapat."</p>
+    </div>
+
+    <div class="page-number">4</div>
+
+    <!-- ================= BAB 5 ================= -->
+    <div class="novel-text">
+        <div class="chapter-title">BAB 5 — Semua Berantakan, Termasuk Perasaanku</div>
+
+        <p>Sertifikat itu hilang. Dan yang lebih parah: sertifikat itu ada di tangan Damar Wicaksono.</p>
+        <p>Gue berdiri di depan brankas kosong, ngerasain dunia gue runtuh pelan-pelan. Di belakang gue, komunitas makhluk gaib yang barusan gue pimpin rapatnya mulai riuh lagi—kali ini dengan nada yang berbeda. Bukan debat. Tapi ketakutan.</p>
+        <p>"Hilang?!" suara Bu Marni pecah. "Kok bisa hilang?!"</p>
+        <p>"Bu Jum nyimpennya di situ! Saya liat sendiri lima tahun lalu!" Mbah Kromo naik ke meja, mukanya panik. "Ada amplop coklat. Ada stempel lilin. Saya inget!"</p>
+        <p>"Terus sekarang di mana, Mbah?!"</p>
+        <p>"Aku... aku nggak tau!"</p>
+        <p>Damar masih berdiri di tempatnya, di mulut lorong. Wajahnya tenang—terlalu tenang. Tapi di matanya, gue bisa liat rodanya berputar. Dia lagi ngitung. Lagi mikir strategi. Lagi nyusun langkah selanjutnya.</p>
+        <p>"Saya rasa," suaranya pelan tapi jelas, "ini mengubah banyak hal."</p>
+        <p>Gue berbalik. "Bapak..."</p>
+        <p>"Mbak Rani, saya datang ke sini karena penasaran. Dan ternyata, apa yang saya temukan jauh lebih besar dari sekadar lahan bermasalah." Dia melangkah mendekat. "Ada dunia tersembunyi di sini. Ada... aset."</p>
+        <p>"Aset?"</p>
+        <p>"Makhluk-makhluk ini. Portal ini. Semua ini—dari sudut pandang tertentu—bernilai." Dia berhenti tepat di depan gue. "Dan kebetulan, saya memegang sertifikat yang menentukan apakah semua ini bisa bertahan atau tidak."</p>
+        <p>"Ini bukan soal bisnis—"</p>
+        <p>"Semua adalah soal bisnis, Mbak Rani." Senyumnya tipis. "Tapi saya bukan monster. Saya tidak akan langsung melaporkan ini ke dewan direksi. Belum."</p>
+        <p>Gue ngerasain Baskara menegang di samping gue. Udara di antara kami tiba-tiba lebih berat. "Maksud Bapak?"</p>
+        <p>"Saya kasih waktu tiga hari." Damar memasukkan tangan ke saku. "Tiga hari untuk Mbak Rani membuktikan bahwa tempat ini layak dipertahankan. Bukan cuma secara sentimental, tapi secara legal. Kalau dalam tiga hari Mbak Rani bisa menunjukkan sesuatu yang setara dengan sertifikat itu—sesuatu yang bisa menghentikan proyek ini secara hukum—saya akan mundur."</p>
+        <p>"Dan kalau nggak?" Damar nggak jawab. Tapi jawabannya jelas dari matanya: buldoser.</p>
+        <p>"Satu lagi." Dia berhenti di depan pintu portal. "Kolektor yang kasih saya sertifikat ini. Dia bilang sertifikat itu 'barang sitaan'. Dari seorang perempuan tua yang punya warung."</p>
+        <p>Bu Jum. "Siapa kolektor itu?" tanya gue.</p>
+        <p>"Namanya Prakoso. Tapi saya nggak tahu banyak. Dia datang tiba-tiba, tawarin sertifikat, langsung deal. Saya pikir cuma dokumen tua biasa. Sekarang saya sadar..." Dia menatap gue. "...ini lebih dari itu. Selamat berjuang, Mbak Rani."</p>
+        <p>Dan dia pergi.</p>
+
+        <p>Ruangan kosong. Semua makhluk udah bubar—sebagian karena panik, sebagian karena Mbah Kromo nyuruh mereka pulang buat "nenangin diri". Sekarang di loket cuma ada gue, Baskara, dan Mbah Kromo yang duduk di pojokan dengan receh di tangan tapi nggak diitung—pertanda dia beneran stres.</p>
+        <p>"Nama Prakoso," gue ulangi. "Kolektor. Siapa dia?"</p>
+        <p>"Bukan siapa-siapa," Baskara bersuara. Dia duduk di mejanya, tapi posturnya kaku. "Dia cuma pedagang barang antik. Tapi bisa aja dia dibayar orang lain."</p>
+        <p>"Siapa?"</p>
+        <p>"Mungkin Damar sendiri. Lo nggak liat tadi? Dia udah megang sertifikatnya. Dia tinggal nunggu waktu." Suara Baskara dingin lagi—kayak pas hari pertama gue dateng. "Dan lo yang ngasih dia kesempatan."</p>
+        <p>Gue melongo. "Gue?!"</p>
+        <p>"Lo yang ngundang dia ke sini! Lo yang nunjukin semua ini! Dan sekarang dia megang kartu truf—dan kita kehilangan satu-satunya bukti hukum!"</p>
+        <p>"Karena gue harus coba sesuatu! Lo sendiri diem aja pas gue ngusulin!"</p>
+        <p>"Karena gue pikir lo tau batasan!"</p>
+        <p>"BATASAN APA?! GUE BAHKAN NGGAK TAU APA-APA SOAL DUNIA INI SAMPE SEMINGGU LALU!"</p>
+        <p>Mbah Kromo merapatkan diri ke kursinya. "Eh, Bos Muda, Mas Kara—"</p>
+        <p>"DIEM, MBAH!" kami berdua kompak. Mbah Kromo langsung tutup mulut. Receh di tangannya jatuh, berhamburan di lantai.</p>
+        <p>Gue dan Baskara saling tatap. Napas kami sama-sama berat. Di antara kami, ada yang retak—bukan cuma strategi, tapi kepercayaan.</p>
+        <p>"Lo pikir gue sengaja ngancurin semuanya?" Suara gue lebih pelan sekarang. "Lo pikir gue nggak peduli?"</p>
+        <p>"Gue pikir..." Baskara berhenti. Tangannya ngepal. "Gue pikir lo bakal pergi."</p>
+        <p>"Apa?"</p>
+        <p>"Kayak Ratih. Begitu situasi susah, lo bakal ninggalin semua. Ninggalin portal. Ninggalin..." Dia nggak nyelesein kalimatnya.</p>
+        <p>"Kara..."</p>
+        <p>"Tapi ternyata nggak. Lo nggak pergi. Lo malah ngundang Damar ke sini, bikin segalanya lebih buruk. Dan sekarang..." Dia menatap gue. "Sekarang gue nyesel udah percaya sama lo."</p>
+        <p>Kata-kata itu jatuh kayak palu. Gue diem. Berdiri di situ. Ngerasain perih yang menjalar dari dada ke seluruh tubuh. Baskara berbalik, ngambil jaketnya, dan keluar lewat pintu portal. Pintunya ditutup—keras. Suaranya bergema di seluruh ruangan. Dan gue sendirian.</p>
+        <p>Mbah Kromo mendekat pelan. "Bos Muda..."</p>
+        <p>"Jangan sekarang, Mbah."</p>
+        <p>"Dia nggak serius."</p>
+        <p>"Dia serius, Mbah. Lo liat sendiri."</p>
+        <p>"Dia marah karena dia takut." Mbah Kromo berdiri di samping gue, tubuh kecilnya cuma setinggi pinggang. "Dia udah ditinggalin Ratih. Dia pikir lo juga bakal ninggalin dia. Jadi dia ngedorong lo duluan—sebelum lo sempat ngedorong dia."</p>
+        <p>"Itu logika yang rusak."</p>
+        <p>"Memang. Tapi begitulah dia. Dia lebih milih kehilangan karena pergi, daripada kehilangan karena ditinggalin."</p>
+        <p>Gue usap muka. Air mata gue—sial—udah mulai ngumpul di ujung mata. "Gue nggak akan ninggalin. Gue nggak pernah mau ninggalin."</p>
+        <p>"Mbah tau. Tapi dia belum tau."</p>
+
+        <p>Malam itu, gue nggak pulang ke kos. Gue duduk di meja kerja Bu Jum—meja yang sekarang jadi meja gue. Di depan gue, brankas kecil yang kosong masih terbuka. Di sampingnya, amplop dari Bu Jum yang gue simpan sejak pertama kali terima.</p>
+        <p>"Rani, cucuku. Maafin Mbah ya, Ning. Mbah ninggalin banyak utang buat kamu. Tapi Mbah juga ninggalin sesuatu yang lebih berharga..."</p>
+        <p>"Apa, Mbah?" bisik gue ke surat itu. "Apa yang lebih berharga? Sertifikatnya udah hilang. Portalnya terancam. Baskara benci sama gue. Apa lagi yang tersisa?"</p>
+        <p>Nggak ada jawaban. Gue taruh kepala di meja. Kayu jatinya dingin, ada aroma tua—campuran debu, kertas, dan sisa dupa yang mungkin terakhir dibakar Bu Jum sebelum meninggal. Di luar, suara jangkrik malam bercampur desiran angin. Dan tanpa sadar, gue mulai ngerasa ngantuk.</p>
+
+        <p>Gue terbangun di tempat yang sama. Tapi... berbeda. Warung masih warung yang sama. Meja masih meja yang sama. Tapi di luar jendela, langit nggak gelap—melainkan senja. Cahaya oranye keemasan masuk lewat celah-celah jendela kayu, bikin debu-debu di udara keliatan kayak partikel emas. Dan di depan gue, ada seseorang.</p>
+        <p>"Bu... Jum?"</p>
+        <p>Perempuan tua itu duduk di kursi yang biasa gue pake sekarang. Rambutnya putih disanggul rapi. Kulitnya keriput, tapi matanya—matanya masih setajam yang gue inget. Dia pake kebaya sederhana, bunga-bunga kecil luntur. Tangannya yang kurus lagi ngaduk sesuatu di gelas.</p>
+        <p>"Rani. Kamu dateng."</p>
+        <p>"Mbah... ini..."</p>
+        <p>"Mimpi? Bukan. Ingatan. Mbah nitip ini di meja. Cuma ketrigger kalau kamu beneran butuh." Dia nyodorin gelas ke arah gue. "Teh? Masih anget."</p>
+        <p>Gue nerima gelas itu. Rasanya jahe manis—persis kayak teh yang dia bikinin pas gue kecil. "Mbah, sertifikatnya—"</p>
+        <p>"Hilang. Mbah tau. Mbah denger." Bu Jum menghela napas. "Prakoso. Dulu dia temen Mbah. Sama-sama kolektor barang antik. Tapi dia milih jalan gelap. Jual yang sakral ke yang berani bayar."</p>
+        <p>"Kenapa Mbah nyimpen sertifikat di brankas? Kenapa nggak ditempat yang lebih aman?"</p>
+        <p>"Karena brankas itu udah dilindungi segel gaib. Cuma keturunan Mbah yang bisa buka." Dia menatap gue. "Kamu."</p>
+        <p>Gue inget Baskara yang buka paksa pake koin. "Tapi Baskara bisa—"</p>
+        <p>"Baskara buka pake koin warisan. Itu koin Ratih. Bekas pemilik sebelum Mbah. Itu punya akses." Bu Jum menghela napas. "Wajar dia bisa. Tapi isinya udah kosong. Diambil duluan."</p>
+        <p>"Jadi nggak ada gunanya sekarang?"</p>
+        <p>"Mbah nggak bilang gitu." Bu Jum meletakkan tangannya di atas meja, telapaknya terbuka ke atas. "Sertifikat itu cuma kertas, Rani. Yang bikin dia sakti bukan kertasnya. Tapi apa yang ada di baliknya."</p>
+        <p>"Maksud Mbah?"</p>
+        <p>"Tanah ini. Pohon-pohon. Jembatan. Pemakaman. Portal. Semua yang udah ada sebelum kita lahir, dan bakal tetap ada setelah kita mati. Itu semua saksi." Matanya menatap gue. "Saksi bisa bicara."</p>
+        <p>Gue nggak ngerti. "Kamu butuh saksi yang lebih kuat dari kertas, Ning. Saksi yang nggak bisa dibeli, nggak bisa dicuri, nggak bisa dimusnahin." Bu Jum merendahkan suaranya. "Dan saksi-saksi itu... ada. Kalau kamu berani nyari."</p>
+        <p>"Di mana?"</p>
+        <p>"Jembatan Yudo. Pohon Bu Marni. Pemakaman Broto. Beringin Siska. Masing-masing punya cerita. Masing-masing punya memori. Kalau kamu bisa ngumpulin ingatan mereka—ingatan tentang perjanjian leluhur, tentang kenapa tanah ini dilindungi—kamu bisa membentuk kembali sertifikat itu. Bukan di kertas. Tapi di dunia."</p>
+        <p>"Ingatan... bisa jadi sertifikat?"</p>
+        <p>"Ingatan adalah sertifikat tertua, Ning. Jauh sebelum manusia bikin kertas dan stempel. Tanah ini dilindungi bukan karena dokumen. Tapi karena sumpah. Dan sumpah itu... masih hidup. Di setiap makhluk yang kamu temuin."</p>
+        <p>Gue mikir. Otak gue yang udah dilatih jadi orang ekonomi sekarang lagi mencerna sesuatu yang jauh lebih besar dari teori penawaran dan permintaan. "Gue harus ngumpulin ingatan mereka? Semua?"</p>
+        <p>"Nggak semua. Tapi yang paling tua. Paling dalam. Paling sakral." Bu Jum mulai memudar—tubuhnya jadi transparan, cahaya senja di luar jendela makin redup. "Waktunya hampir habis. Rani, dengerin Mbah..."</p>
+        <p>"Apa, Mbah?"</p>
+        <p>"Baskara itu bocah keras kepala. Tapi dia setia. Dia butuh waktu buat sembuh. Jangan nyerah sama dia. Dan jangan nyerah sama diri sendiri." Dia tersenyum—senyum yang gue inget dari masa kecil. "Kamu lebih kuat dari yang kamu kira, Ning."</p>
+        <p>"Mbah—"</p>
+        <p>"Percaya. Sama portal. Sama dirimu. Sama..." Suaranya hilang. Dan gue terbangun.</p>
+
+        <p>Keringat dingin nempel di dahi. Jantung gue deg-degan. Tapi di kepala gue, ada sesuatu yang barusan tertanam—sebuah peta. Lokasi-lokasi. Nama-nama. Jembatan Yudo. Pohon Bu Marni. Beringin Siska. Pemakaman Broto.</p>
+        <p>Gue ngeliat jam. Setengah empat subuh. Di luar, langit masih gelap, tapi ada warna biru tua di ufuk timur—pertanda subuh sebentar lagi. Gue berdiri. Kaki gue sedikit gemetar, tapi otak gue udah mulai nyusun rencana.</p>
+        <p>Pintu loket kebuka. Baskara masuk. Dia keliatan capek. Rambutnya berantakan. Matanya sembab—gue nggak tau dari mana, tapi ada sesuatu di ekspresinya yang lebih lembut dari tadi malam. "Lo masih di sini?"</p>
+        <p>"Gue ketiduran."</p>
+        <p>Dia mendekat. Ada jeda canggung. "Tadi... gue keterlaluan."</p>
+        <p>"Nggak. Lo cuma jujur."</p>
+        <p>"Jujur belum tentu bener." Dia duduk di kursi di depan meja gue—kursi yang biasanya buat makhluk yang mau ngadu. "Gue marah karena gue takut. Dan gue nggak tau cara ngomong itu selain... marah."</p>
+        <p>"Lo bilang lo nyesel udah percaya sama gue."</p>
+        <p>"Aku tau."</p>
+        <p>"Itu sakit."</p>
+        <p>"Aku tau." Dia menatap gue. "Dan aku minta maaf."</p>
+        <p>Gue diem. Baskara minta maaf. Baskara Anggara Jati—si penjaga portal yang dingin, sarkastik, dan anti basa-basi—barusan minta maaf. "Lo serius?" tanya gue.</p>
+        <p>"Jangan bikin gue ngulang."</p>
+        <p>"Kenapa? Susah ngomong 'maaf?"</p>
+        <p>"Secara fisik menyakitkan."</p>
+        <p>Gue hampir ketawa. Hampir. "Diterima. Tapi lo harus tau: gue nggak akan ninggalin tempat ini. Nggak kayak Ratih." Dia tersentak. "Mbah Kromo yang cerita? Soal Ratih?"</p>
+        <p>"Lo sendiri yang cerita, Kara. Tadi sore." Dia mengusap muka. "Gue lupa."</p>
+        <p>"Lo bilang lo jatuh cinta sama dia. Dia pergi ninggalin portal. Ninggalin lo. Dan sejak itu lo nutup diri." Gue mencondongkan badan. "Gue ngerti kenapa lo skeptis. Kenapa lo susah percaya. Tapi gue bukan Ratih. Gue Rani. Dan gue masih di sini."</p>
+        <p>Baskara menatap gue lama. "Lo beneran nggak akan pergi?"</p>
+        <p>"Nggak."</p>
+        <p>"Meskipun semuanya berantakan?"</p>
+        <p>"Apalagi kalau semuanya berantakan." Gue tersenyum kecil. "Siapa lagi yang bisa beresin? Lo doang? Nggak akan cukup."</p>
+        <p>Dia mendengus. Kali ini beneran ketawa. Kecil. Tapi tulus. "Baik. Gue percaya." Dia berdiri. "Sekarang, lo bilang tadi lo ketiduran dan... lo mimpi?"</p>
+        <p>"Mimpi? Bukan. Ingatan. Bu Jum muncul."</p>
+        <p>Mata Baskara melebar. "Lo dapet ingatan gaib?"</p>
+        <p>"Itu istilahnya?"</p>
+        <p>"Cara Bu Jum ngasih petunjuk. Dia bisa nyelipin ingatan di benda-benda tertentu. Dulu dia juga gitu ke Ratih waktu—" Dia berhenti. "Terus? Ingatan apa?"</p>
+        <p>Gue cerita semuanya. Tentang Prakoso. Tentang saksi. Tentang ingatan yang bisa jadi sertifikat baru. "Jadi kita harus ngumpulin ingatan dari setiap tempat yang terancam?" Baskara mulai ngitung. "Jembatan Yudo. Pohon Bu Marni. Beringin Siska. Pemakaman. Masing-masing harus ngasih ingatan mereka yang paling tua, paling sakral. Dan itu harus dilakukan sebelum portal-portal kecil mulai runtuh."</p>
+        <p>"Portal-portal kecil?"</p>
+        <p>"Tempat-tempat yang terancam itu portal kecil, Rani. Jembatan, pohon, pemakaman—masing-masing adalah titik penghubung antara dunia kita dan dunia gaib. Begitu satu runtuh, yang lain ikut lemah. Begitu semua runtuh..." Dia nggak lanjutin. "Portal utama di sini juga runtuh. Dan semua makhluk kehilangan perlindungan."</p>
+        <p>Kami saling tatap. Ada beban baru di antara kami—bukan lagi salah paham, tapi tanggung jawab. "Oke. Kita bagi tugas." Gue ambil kertas. "Gue ke Bu Marni. Lo ke Yudo. Mbah Kromo ke pemakaman—"</p>
+        <p>"BROTO! WENI!" Suara panik Mbah Kromo dari luar. Pintu loket kebuka keras. Si tuyul sesepuh itu berlari—kakinya yang pendek bergerak cepet banget—dengan muka ketakutan. "Bos Muda! Mas Kara! Pemakaman kecil di ujung jalan—itu portal kecil pertama yang kena!"</p>
+        <p>"Apa maksudnya?!"</p>
+        <p>"Alat berat dateng subuh tadi! Mereka mulai gali! Broto dan Weni... mereka..."</p>
+        <p>Gue dan Baskara langsung berlari.</p>
+
+        <p>Kami sampe di pemakaman kecil itu waktu langit mulai abu-abu. Subuh baru aja lewat, tapi matahari belum keluar sepenuhnya. Kabut tipis menggantung di udara. Dan di depan kami, separuh pemakaman udah jadi tanah gundul. Alat berat masih di sana—mesinnya mati, mungkin operatornya lagi istirahat. Tapi kerusakannya udah jelas. Batu-batu nisan yang mungkin umurnya puluhan tahun udah copot dari tanah, numpuk di sudut kayak sampah. Pohon-pohon kecil yang ngelilingin pemakaman udah tumbang. Dan di tengah-tengah semua itu, Broto si genderuwo duduk bersimpuh. Weni di sampingnya. Keduanya diem. Nggak nangis. Nggak teriak. Cuma diem.</p>
+        <p>"Broto..." Gue mendekat. Dia nggak nengok. "Dimas dulu suka main di sini," katanya pelan. "Anak asuh kami. Sebelum orang tuanya pindah. Dia suka petik bunga liar yang tumbuh di dekat nisan tua. Katanya buat ibunya. Padahal ibunya nggak pernah di rumah."</p>
+        <p>Gue jongkok di sampingnya. "Broto, kita bisa—"</p>
+        <p>"Tiga pocong yang tinggal di sini. Mereka temen saya. Udah 40 tahun." Broto nunjuk ke arah gundukan tanah yang baru diratakan. "Mereka di situ. Waktu alat berat dateng, mereka nggak mau pergi. Mereka pikir bisa ngusir. Tapi besi alat berat itu... nggak bisa ditembus."</p>
+        <p>Weni mulai terisak. "Mereka... hilang."</p>
+        <p>"Bukan hilang. Dimusnahin." Suara Baskara dari belakang. "Pocong itu makhluk yang terikat sama tanah pemakaman. Begitu tanahnya dihancurkan, ikatannya putus. Mereka... lenyap."</p>
+        <p>Gue berdiri. Marah. Sedih. Campur aduk. "Ini baru yang pertama," lanjut Baskara. Matanya menatap ke arah lokasi proyek yang lebih besar. "Kalau kita nggak cepet, semuanya bakal kayak gini."</p>
+
+        <p>Siang itu, gue ke kantor Damar. Kali ini gue nggak nunggu di lobi. Gue langsung masuk—hampir nyerobot resepsionis. Satpam hampir ngejar, tapi Damar yang kebetulan turun dari lift langsung ngangkat tangan. "Biarin. Dia tamu saya."</p>
+        <p>Kami di ruangannya lagi. Tapi suasananya beda. Nggak ada basa-basi. Nggak ada diskusi santai. "Pemakaman kecil di ujung jalan," gue mulai. "Alat berat Bapak ngancurin. Tiga pocong lenyap. Broto dan Weni kehilangan temen-temennya."</p>
+        <p>Damar menyandarkan punggung. "Saya dengar. Proyek berjalan sesuai jadwal."</p>
+        <p>"Bapak bilang tiga hari."</p>
+        <p>"Saya kasih waktu tiga hari. Tapi kontraktor punya jadwal sendiri. Saya nggak bisa menghentikan semuanya hanya karena—"</p>
+        <p>"MEREKA BUKAN CUMA 'KARENA', PAK! MEREKA WARGA!"</p>
+        <p>Damar menatap gue. Ekspresinya susah dibaca. "Mbak Rani, tolong duduk."</p>
+        <p>"Gue nggak mau duduk—"</p>
+        <p>"Duduk."</p>
+        <p>Gue duduk. Bukan karena disuruh. Tapi karena lutut gue tiba-tiba lemas. "Saya ngerti Mbak Rani marah. Saya juga nggak nyangka soal pemakaman tadi. Tapi saya bilang saya kasih waktu tiga hari—itu tidak berarti proyek berhenti total. Itu berarti saya kasih Mbak Rani kesempatan untuk cari solusi sebelum semuanya benar-benar rata."</p>
+        <p>"Solusi apa?! Sertifikatnya aja udah di tangan Bapak!"</p>
+        <p>Damar diem. Jarinya mengetuk-ngetuk meja. Lalu dia melakukan sesuatu yang nggak gue duga. Dia buka laci mejanya. Ngambil amplop coklat. Dan nyodorin ke gue. "Ini sertifikatnya."</p>
+        <p>Gue bengong. "Apa?"</p>
+        <p>"Sertifikat tanah pusaka. Yang saya dapetin dari Prakoso. Saya balikin."</p>
+        <p>Gue buka amplop itu. Isinya... sertifikat. Tua. Kertasnya kuning. Tulisannya tangan. Ada stempel lilin merah dengan simbol bulan sabit. "Ini... Bapak balikin? Kenapa?"</p>
+        <p>"Karena saya nggak bisa tidur." Damar berdiri, berjalan ke jendela. "Semalem, setelah pulang dari warung Mbak Rani, saya nggak bisa tidur. Saya terus mikirin makhluk-makhluk itu. Kuntilanak yang nangis. Genderuwo yang kehilangan jembatan. Wewe gombel yang cuma mau ngasuh anak terlantar." Dia balik badan. "Saya masuk bisnis properti karena saya pikir itu cara membuktikan diri. Bahwa saya bisa. Bahwa saya layak jadi anak pertama. Tapi kalau pembuktian itu harus ngehancurin kehidupan—kehidupan yang bahkan nggak keliatan di data—apa artinya?"</p>
+        <p>Gue masih bengong. Sertifikat di tangan gue bergetar. "Tapi Bapak tetap nggak bisa hentiin proyek begitu aja."</p>
+        <p>"Nggak bisa. Kontrak udah jalan. Investor udah masuk. Tapi..." Dia mencondongkan badan. "Saya bisa bantu Mbak Rani dari dalam. Kasih info. Perpanjang deadline. Tunda bagian-bagian tertentu. Sementara Mbak Rani dan tim... melakukan apapun yang harus dilakukan."</p>
+        <p>"Kenapa Bapak bantuin gue?"</p>
+        <p>Damar tersenyum. Kali ini beda—bukan senyum charming khas developer. Tapi senyum lelah. Senyum seseorang yang baru sadar bahwa dia mungkin ada di pihak yang salah. "Karena waktu Mbak Rani bilang 'gue juga pengen membuktikan diri', saya ngerti. Saya juga. Bedanya, Mbak Rani membuktikan diri dengan ngurusin makhluk-makhluk yang butuh bantuan. Sementara saya... saya hampir ngehancurin mereka." Dia mengangkat bahu. "Mungkin ini cara saya berdamai. Atau mungkin saya cuma nggak mau jadi villain di cerita Mbak Rani."</p>
+        <p>Gue nggak tau harus ngomong apa. "Makasih," akhirnya gue bisa ngomong. "Tapi sertifikat ini..."</p>
+        <p>"Itu punya warung. Punya portal. Punya Mbak Rani. Simpen. Pakai."</p>
+
+        <p>Sorenya, gue balik ke warung dengan sertifikat di tangan. Baskara nunggu di depan. Begitu ngeliat gue, dia langsung berdiri. "Lo dapet apa?"</p>
+        <p>Gue tunjukin amplop coklatnya. "Ini... sertifikat?" Dia buka amplopnya. Wajahnya berubah dari bingung ke kaget ke... sesuatu yang gue nggak bisa baca. "Damar balikin?"</p>
+        <p>"Dia balikin."</p>
+        <p>"Kenapa?"</p>
+        <p>"Karena dia nggak bisa tidur."</p>
+        <p>Baskara menatap gue. Ada jeda lama. "Lo percaya sama dia?"</p>
+        <p>"Gue percaya sama tindakannya." Gue masuk ke dalem, naruh sertifikat di meja. "Tapi ini belum selesai. Proyek tetep jalan. Pemakaman udah hancur. Portal kecil lain bisa nyusul kapan aja. Kita tetep perlu ingatan dari tempat-tempat yang tersisa."</p>
+        <p>"Dan Damar?"</p>
+        <p>"Dia janji bantuin dari dalam. Tunda. Info. Apapun yang dia bisa."</p>
+        <p>Baskara ngelipat tangan. "Gue masih nggak percaya."</p>
+        <p>"Lo nggak harus percaya dia. Tapi lo harus percaya gue." Dia menatap gue lama. "Itu..."</p>
+        <p>"Susah?"</p>
+        <p>"Nggak. Cuma..." Dia mendekat. "Lo beda. Gue ulang lagi: lo beda."</p>
+        <p>"Udah pernah denger."</p>
+        <p>"Tapi lo belum ngerti maksudnya." Dia berdiri lebih dekat sekarang. "Ratih pergi waktu semuanya susah. Lo? Lo malah makin di sini. Lo malah ketemu Damar, dapetin sertifikat balik, dan masih mikirin cara nyelametin yang lain. Lo..." Dia berhenti. Tangannya terangkat—setengah jalan—lalu turun lagi.</p>
+        <p>"Kara?"</p>
+        <p>"Lupakan."</p>
+        <p>"Nggak. Lo mau ngomong apa?"</p>
+        <p>Dia nggak jawab. Dan gue sadar: di antara kami sekarang ada sesuatu yang lebih dari sekadar kerja sama. Lebih dari sekadar debat kecil dan julukan 'Bos'. Sesuatu yang udah Baskara rasain duluan—dan dia takut.</p>
+        <p>"Kara..."</p>
+        <p>"Besok kita mulai." Dia mundur. "Lo ke Bu Marni. Gue ke Yudo. Mbah Kromo pantau pemakaman—siapa tau masih ada yang bisa diselametin."</p>
+        <p>"Kara."</p>
+        <p>"Apa?"</p>
+        <p>"Lo nggak sendiri." Dia menatap gue. "Maksud gue... lo nggak perlu takut ditinggalin lagi. Gue di sini. Beneran."</p>
+        <p>Dia diem. Ada konflik di matanya—antara keinginan buat percaya dan ketakutan buat terluka lagi. "Gue harap lo bener," akhirnya dia bersuara. "Karena gue... gue capek sendirian."</p>
+        <p>Dan dia pergi. Meninggalkan gue di ruangan yang mulai gelap, dengan sertifikat di tangan dan perasaan yang udah nggak bisa dipungkiri lagi. Gue suka sama Baskara Anggara Jati. Dan itu masalah baru yang nggak ada di SOP manapun.</p>
+    </div>
+
+    <div class="page-number">5</div>
+
+    <!-- ================= BAB 6 ================= -->
+    <div class="novel-text">
+        <div class="chapter-title">BAB 6 — Warung Buka Lagi (dengan Aturan Baru)</div>
+
+        <p>Dua hari tersisa. Gue berdiri di depan pohon kenari Bu Marni, menatap batangnya yang besar dan tua. Akar-akarnya mencengkeram tanah kayak jari-jari raksasa. Di atas, daun-daunnya rimbun—walaupun beberapa udah mulai menguning karena musim.</p>
+        <p>"Bu Marni," gue memanggil. Kuntilanak itu muncul dari balik batang. Rambutnya masih nutupin setengah muka, tapi matanya—bengkak karena kurang tidur—menatap gue dengan campuran harapan dan putus asa. "Mbak Rani. Saya kira nggak jadi dateng."</p>
+        <p>"Kenapa?"</p>
+        <p>"Karena pemakaman udah hancur. Saya pikir... saya pikir semuanya udah berakhir." Suaranya bergetar. "Tadi pagi kontraktor masang garis batas. Pohon saya masuk area merah. Besok... besok mereka datang."</p>
+        <p>"Mereka belum datang. Masih ada waktu." Gue mendekat. "Bu, saya butuh bantuan."</p>
+        <p>"Saya? Bantuan apa?"</p>
+        <p>"Bu Marni udah tinggal di pohon ini 43 tahun. Bu Marni pasti tau sesuatu. Sesuatu yang paling tua. Paling sakral. Tentang kenapa pohon ini dilindungi."</p>
+        <p>Bu Marni diem. Angin berhembus, bikin ranting-ranting berderit. "Sertifikat saya hilang," lanjut gue. "Tapi Bu Jum bilang, ingatan bisa jadi sertifikat baru. Dan ingatan itu... harus dari saksi-saksi yang udah ada sejak awal. Kayak Bu Marni."</p>
+        <p>"Saksi..." Bu Marni melayang turun, duduk di akar pohon yang mencuat. "Saya inget. 43 tahun lalu, waktu saya pertama kali meninggal."</p>
+        <p>"Meninggalnya kenapa, Bu?"</p>
+        <p>"Suami saya. Dia... dia kasar. Suatu malam dia mukul saya terlalu keras. Saya jatuh, kepala kena batu. Dan saya meninggal." Tangannya mengepal di pangkuan. "Saya gentayangan. Marah. Pengen balas dendam. Tapi kemudian saya nemu pohon ini."</p>
+        <p>"Kenapa pohon ini?"</p>
+        <p>"Karena di bawah pohon ini, dulu ada sumur tua. Sumur tempat warga sekitar ngambil air sebelum ada PDAM. Airnya dingin, jernih. Dan waktu saya mendekat—masih sebagai arwah yang marah—saya denger suara."</p>
+        <p>"Suara apa?"</p>
+        <p>"Suara perempuan. Tua. Dia bilang: 'Kalau kamu mau tenang, tinggallah di sini. Tapi ada syaratnya.' Saya tanya apa. Dia bilang: 'Jaga sumur ini. Jaga airnya. Jangan sampe ada yang ngerusak.'" Bu Marni menatap pohon. "Perempuan itu... dia penjaga sebelumnya. Kuntilanak juga. Udah ratusan tahun di sini. Dia yang nanam pohon kenari ini dari biji."</p>
+        <p>Gue dengerin, terpaku. "Dia bilang, selama pohon ini berdiri, sumur di bawahnya nggak akan kering. Dan selama sumurnya nggak kering, warga sekitar—manusia—bakal selalu punya air. Meskipun mereka nggak sadar. Meskipun mereka pikir air cuma dari PDAM." Bu Marni menatap gue. "Itu perjanjian leluhur yang saya warisi, Mbak. Menjaga pohon, menjaga sumur, menjaga air. Buat manusia. Bukan cuma buat kami."</p>
+        <p>"Ini... ini yang gue butuh." Gue berdiri. "Bu Marni, gue perlu rekam ingatan ini. Nanti di loket, gue tulis resmi. Jadi bukti."</p>
+        <p>"Itu bisa?"</p>
+        <p>"Harus bisa." Bu Marni mengangguk. Untuk pertama kalinya dalam beberapa hari, ada secercah harapan di matanya.</p>
+
+        <p>Dari pohon kenari, gue ke jembatan Yudo. Jembatan itu tua. Batu-batanya udah berlumut. Di bawahnya, sungai kecil mengalir—airnya dangkal, tapi masih jernih. Yudo duduk di tepi jembatan, kaki besarnya menjuntai ke bawah.</p>
+        <p>"Lo dapat kabar dari Siska?" tanyanya waktu gue dateng.</p>
+        <p>"Siska baik-baik. Pohonnya masih aman. Belum masuk area merah."</p>
+        <p>"Syukurlah." Dia menghela napas. "Gue nggak bisa bayangin kalau dia juga..."</p>
+        <p>"Yudo, gue butuh cerita."</p>
+        <p>"Cerita apa?"</p>
+        <p>"Kenapa jembatan ini dilindungi. Siapa yang pertama kali jagain. Dan perjanjian apa yang lo warisi."</p>
+        <p>Yudo diem. Angin sore bikin bulu-bulu di lengannya bergerak. "Kakek gue yang pertama. 60 tahun lalu. Waktu itu jembatan ini cuma kayu. Setiap kali banjir, hanyut. Warga desa susah nyebrang. Terus kakek gue—genderuwo pertama yang memutuskan tinggal di sini—dia bikin perjanjian sama kepala desa waktu itu."</p>
+        <p>"Perjanjian apa?"</p>
+        <p>"Kakek gue bakal jagain jembatan ini. Bikin kuat. Nggak roboh kena banjir. Sebagai gantinya, warga desa nggak akan pernah ngeganggu genderuwo yang tinggal di sekitar sungai. Mereka hidup berdampingan. Saling jaga." Yudo menatap air. "Sampai sekarang, setiap kali ada banjir besar, jembatan ini nggak pernah roboh. Warga mikir karena konstruksinya kuat. Padahal... ya, kami yang jagain."</p>
+        <p>"Dan itu perjanjian turun-temurun?"</p>
+        <p>"Sampai gue. Dan nanti anak gue—kalau gue punya." Dia tersenyum kecil. "Mungkin sama Siska."</p>
+        <p>Gue mencatat semuanya dalam hati. "Makasih, Yudo."</p>
+        <p>"Buat apa, Mbak?"</p>
+        <p>"Buat nyelametin tempat lo. Dan tempat lain."</p>
+
+        <p>Sore berikutnya, Baskara kembali dari pohon beringin Siska dengan cerita yang mirip. "Pohon beringin itu umurnya 200 tahun," katanya sambil naruh catatan di meja. "Ditanam sama sesepuh desa jaman kolonial. Katanya, selama beringin itu berdiri, desa nggak akan kena pagebluk. Dan selama ini... bener. Waktu wabah, desa itu paling sedikit kena."</p>
+        <p>"Dan itu dijagain sama Siska?"</p>
+        <p>"Siska generasi keempat. Sebelum dia ada mbahnya, buyutnya, terus dia."</p>
+        <p>Mbah Kromo, yang duduk di pojokan sambil itung receh—kali ini recehannya banyak karena abis dapet "THR" dari Togog—nimbrung: "Itu semua perjanjian leluhur, Bos Muda. Manusia sama makhluk gaib saling jaga. Manusia kasih tempat, makhluk kasih perlindungan. Simbiosis."</p>
+        <p>"Tapi kenapa manusia sekarang nggak inget?"</p>
+        <p>"Karena mereka berhenti percaya." Mbah Kromo mengangkat bahu. "Jaman makin modern. Sumur ditinggalin karena ada PDAM. Jembatan diaspal, dikira kuat karena beton. Beringin dianggap cuma pohon tua. Mereka lupa siapa yang jagain. Tapi kami tetep jagain. Karena perjanjian nggak luntur cuma karena satu pihak lupa."</p>
+        <p>Gue menatap catatan-catatan di meja. Ingatan Bu Marni. Ingatan Yudo. Ingatan Siska. Semuanya terhubung. Semuanya bermuara pada hal yang sama: tanah ini dilindungi bukan karena dokumen, tapi karena sejarah panjang saling menjaga antara manusia dan makhluk gaib.</p>
+        <p>"Kita harus tunjukin ini ke Damar," gue bilang. "Dan bukan cuma ke Damar. Ke semua orang yang terlibat."</p>
+        <p>"Maksud lo?"</p>
+        <p>"Besok. Hari terakhir. Kita bikin pertemuan." Gue berdiri. "Di sini. Di warung. Bukan cuma komunitas gaib. Tapi juga manusia. Damar. Kontraktor. Siapa aja yang mau dateng."</p>
+        <p>"Lo yakin?" Baskara menatap gue. "Ini bisa backlash besar."</p>
+        <p>"Nggak ada pilihan lain. Kita harus berhenti sembunyi."</p>
+
+        <p>Hari terakhir. Jam lima sore, Warung Bu Jum lebih ramai dari biasanya. Tapi bukan karena pelanggan yang mau beli nasi uduk atau gorengan. Kali ini yang dateng adalah campuran yang aneh: makhluk gaib dari seluruh kecamatan, beberapa warga manusia yang penasaran, dan—yang bikin semua orang tegang—Damar Wicaksono beserta dua orang dari tim kontraktor. Damar dateng dengan setelan safari—beda dari biasanya yang selalu formal. Mungkin dia sengaja biar nggak keliatan kayak developer yang mau ngegusur. Tapi tetap aja, kedatangannya bikin Bu Marni menegang di pojokan.</p>
+        <p>"Tenang, Bu," bisik gue. "Dia di sini buat dengerin."</p>
+        <p>Sarah juga dateng. Dia berdiri di samping gue, megang notes kecilnya. "Gue nggak nyangka bakal jadi notulen rapat makhluk halus."</p>
+        <p>"Lo yang maksa pengen bantuin."</p>
+        <p>"Dan gue nyesel. Tapi terlambat." Dia nyengir. "Oke, siap."</p>
+        <p>Gue berdiri di depan, di tempat yang sama di mana tiga hari lalu gue naik meja dan hampir jatuh. Kali ini gue nggak naik meja. Gue cuma berdiri. Tapi entah kenapa rasanya lebih mantap.</p>
+        <p>"Terima kasih semuanya udah dateng," gue mulai. "Saya tau ini aneh. Manusia. Makhluk gaib. Developer. Warga. Berkumpul di warung kecil yang udah hampir sebulan tutup siangnya." Beberapa orang ketawa kecil. "Tapi ini perlu. Karena ada yang harus kita selesaikan bareng-bareng. Masalah yang lebih besar dari sekadar proyek mal atau lahan kosong."</p>
+        <p>Gue tunjukin catatan-catatan yang udah gue susun rapi. "Tiga hari terakhir, saya ngumpulin cerita. Cerita tentang sumur tua di bawah pohon kenari. Tentang jembatan yang nggak roboh kena banjir. Tentang pohon beringin yang ngejagain desa dari pagebluk. Dan tentang pemakaman kecil yang udah hancur."</p>
+        <p>Mata gue ketemu mata Damar. Dia ngangguk kecil—isyarat buat lanjut. "Ini bukan cerita hantu. Ini sejarah. Sejarah tentang perjanjian antara manusia dan makhluk gaib yang udah berlangsung ratusan tahun. Manusia kasih tempat. Makhluk kasih perlindungan. Simbiosis yang udah berjalan sebelum kita semua lahir. Dan simbiosis itu... akan hancur kalau proyek Grand Kencana terus berjalan."</p>
+        <p>Salah satu kontraktor—bapak-bapak dengan muka kasar—bersuara: "Itu cuma mitos. Cerita orang dulu."</p>
+        <p>"Mitos atau bukan, Pak, faktanya lahan ini bertahan. Surveyor Bapak sendiri yang ngalaman. Mereka pulang dengan cerita-cerita aneh. Kompas error. GPS muter-muter. Kenapa? Karena lahan ini bukan lahan kosong."</p>
+        <p>Gue melangkah ke samping, ngasih jalan buat Bu Marni. "Saya Bu Marni." Suaranya bergetar, tapi dia terus ngomong. "Saya tinggal di pohon kenari 43 tahun. Di bawah pohon saya ada sumur tua. Selama pohon saya berdiri, sumur itu nggak pernah kering. Warga sekitar masih pakai airnya—Bapak bisa cek sendiri."</p>
+        <p>Yudo maju. "Jembatan saya udah 60 tahun nggak roboh kena banjir. Tanya warga sekitar. Mereka tau."</p>
+        <p>Siska menyusul, suaranya paling pelan. "Pohon beringin saya. Desa di dekat situ nggak pernah kena wabah. Dari jaman kolonial."</p>
+        <p>Kontraktor itu diam. Matanya bergerak dari satu makhluk ke makhluk lain. "Ini... kalian beneran..."</p>
+        <p>"Beneran," potong Damar, tiba-tiba berdiri. Semua mata tertuju padanya. "Saya udah lihat sendiri. Saya udah masuk ke portal mereka. Saya udah denger cerita mereka. Dan saya—yang tadinya nggak percaya—sekarang percaya."</p>
+        <p>"Pak Damar, proyek ini—"</p>
+        <p>"Saya tau. Proyek ini kontraknya udah jalan. Investornya udah masuk. Tapi..." Damar menatap gue, lalu ke arah makhluk-makhluk di ruangan. "...ada beberapa hal yang lebih penting dari kontrak. Ada beberapa tempat yang nggak bisa digusur cuma karena kita perlu mal baru."</p>
+        <p>"Jadi Bapak mau hentiin proyek?"</p>
+        <p>"Nggak. Tapi saya mau revisi." Damar ngeluarin blueprint dari mapnya. "Kita bisa perkecil area. Pertahankan pohon kenari. Pertahankan jembatan. Pertahankan beringin. Mal-nya tetap dibangun, tapi di lahan yang bener-bener kosong. Bukan di atas tanah yang udah dihuni."</p>
+        <p>Kontraktor itu ngeliat blueprint, ngeliat Damar, ngeliat makhluk-makhluk di ruangan. "Pak Damar, ini bisa memperlambat timeline. Biaya bisa membengkak—"</p>
+        <p>"Saya yang tanggung. Anggap aja... kompensasi." Damar tersenyum tipis. "Plus, kita bisa bikin nilai jual baru: mal pertama di Indonesia yang dibangun di samping kawasan konservasi budaya tak benda. Itu marketing yang bagus."</p>
+        <p>Kontraktor itu masih ragu, tapi akhirnya ngangguk. Dan di ruangan itu—di Warung Bu Jum yang kecil, di antara obor biru kehijauan dan makhluk-makhluk yang biasanya sembunyi—sebuah kesepakatan tercapai.</p>
+
+        <p>Malam itu, setelah semua orang pulang, gue duduk sendirian di meja kerja. Tapi nggak lama. Baskara muncul dari pintu belakang, bawa dua gelas teh. Satu dia taruh di depan gue.</p>
+        <p>"Teh jahe. Kayak yang Bu Jum suka bikin."</p>
+        <p>Gue nyium aromanya. Jahe. Manis. Persis. "Lo belajar bikin?"</p>
+        <p>"Mbah Kromo yang ajarin. Katanya pemilik baru butuh asupan." Dia duduk di kursi depan meja gue. "Hari ini... gila."</p>
+        <p>"Gila banget."</p>
+        <p>"Damar beneran revisi proyeknya."</p>
+        <p>"Damar beneran revisi proyeknya." Gue ngulang, masih setengah nggak percaya.</p>
+        <p>"Dan lo yang bikin itu terjadi."</p>
+        <p>"Kita."</p>
+        <p>"Lo." Baskara menatap gue. "Gue serius. Tanpa lo, gue masih bakal di sini sendirian, ngurusin keluhan, nunggu semuanya hancur pelan-pelan. Lo dateng, lo naik meja, lo ngundang Damar, lo ngumpulin ingatan, lo..." Dia berhenti. "Lo bikin gue percaya lagi."</p>
+        <p>Gue nggak bisa ngomong. "Waktu Ratih pergi, gue pikir gue nggak bakal bisa percaya sama pemilik baru. Gue pikir semua akan sama: dateng, kaget, pergi. Tapi lo..." Dia maju sedikit. "Lo beda. Gue udah bilang itu berkali-kali. Dan kayaknya bakal terus gue ulangin."</p>
+        <p>"Kara..."</p>
+        <p>"Lo nggak cuma nyelametin portal, Rani. Lo nyelametin..." Dia berhenti lagi. "...gue."</p>
+        <p>Jantung gue berdetak lebih keras. "Lo tau," gue mulai, suara gue lebih pelan, "dulu gue pikir hidup gue cuma soal cari kerja, lunasin utang, bertahan. Gue nggak pernah nyangka bakal jadi... ini. Customer service makhluk halus. Tapi anehnya..." Gue natap dia. "...ini pertama kalinya gue ngerasa ada di tempat yang tepat."</p>
+        <p>"Tempat yang tepat dengan orang yang tepat?"</p>
+        <p>"Nada lo kayak sinetron."</p>
+        <p>Dia ketawa—beneran ketawa, bukan cuma dengus. "Maaf. Mbah Kromo ngajarin pickup line receh tadi siang."</p>
+        <p>"Dan lo pake?"</p>
+        <p>"Percobaan pertama. Gagal total."</p>
+        <p>Gue ikut ketawa. Tapi di antara tawa itu, ada sesuatu yang hangat. Sesuatu yang udah ada sejak lama—mungkin sejak hari pertama dia nangkep CV gue dari selokan dan mengeditnya dengan coretan merah. "Kara, gue..."</p>
+        <p>"Nggak usah sekarang." Dia tersenyum. "Kita punya waktu. Portal udah aman. Proyek direvisi. Lo nggak ke mana-mana. Gue juga. Jadi... nggak usah buru-buru."</p>
+        <p>Gue mengangguk. Dia bener. Tapi waktu dia berdiri, siap-siap pergi, gue nangkep tangannya. "Buat catatan," gue bilang, "gue juga nggak akan ninggalin lo."</p>
+        <p>Dia menatap gue. Lama. Lalu genggamannya membalas. "Gue tau."</p>
+
+        <p>Tiga hari kemudian, Warung Bu Jum resmi buka lagi. Bukan cuma buka sebagai warung nasi uduk siang hari. Tapi juga sebagai "Loket Pengaduan Alam Gaib Rayon Kecamatan" dengan aturan baru.</p>
+        <p>Gue bikin papan pengumuman di depan warung—satu yang keliatan manusia, satu yang cuma bisa dibaca makhluk gaib. Isinya:</p>
+        <p style="font-style:italic; margin-left:1.2rem;">"JAM OPERASIONAL:<br>Manusia: 06.00-17.00 WIB<br>Non-Manusia: 18.00-04.30 WIB<br>Mohon antre dengan tertib. Yang melayang jangan terlalu tinggi. Yang berbulu harap sikat dulu."</p>
+        <p>Sarah bantuin gue nyusun sistem baru. Dia—dengan otak administrasi korporatnya—bikin template form pengaduan yang lebih efisien, lengkap dengan kolom "Jenis Keluhan" dan "Skala Urgensi (1–5)". Bahkan dia ngusulin bikin database digital. "Database digital buat makhluk gaib?" tanya gue skeptis. "Kenapa nggak? Mereka butuh cloud storage juga. Bayangin kalau formulirnya ilang lagi kayak jaman Bu Jum."</p>
+        <p>"Lo ngomong sama makhluk yang beberapa di antaranya nggak bisa megang barang elektronik."</p>
+        <p>"Terus gimana?"</p>
+        <p>"Mbah Kromo aja kalau pegang HP langsung error. Tangannya terlalu... gaib."</p>
+        <p>"Oke, kita pake hybrid. Kertas buat yang nggak bisa sentuh elektronik. Spreadsheet buat yang bisa. Lo yang input."</p>
+        <p>"Gue jadi data entry sekarang?"</p>
+        <p>"Lo customer service, admin, data entry, dan CEO. Start-up banget."</p>
+        <p>Gue ketawa. Tapi dia nggak salah. Gue sekarang ngurusin sesuatu yang jauh lebih besar dari sekadar warung—dan anehnya, itu terasa... benar.</p>
+        <p>Mbah Kromo promotif jadi "Kepala Divisi Receh dan Kesejahteraan Tuyul"—jabatan yang dia bikin sendiri. Tugasnya sekarang bukan cuma minta receh, tapi juga mengelola "dana kesejahteraan" yang dikumpulin dari sumbangan sukarela makhluk-makhluk yang mampu. "Sekarang aku punya amplop khusus," katanya bangga, nunjukin amplop coklat bertuliskan "DANA SEJAHTERA". "Buat bantu tuyul-tuyul yang udah rematik kayak Mbah Warto. Dia sekarang bisa pensiun."</p>
+        <p>Togog si tuyul aktivis akhirnya dapet "kenaikan UMR"—dalam bentuk jatah receh yang lebih besar dari majikannya. Itu setelah gue dan Baskara melakukan negosiasi alot dengan majikan Togog, yang ternyata adalah seorang pengusaha warung sate yang nggak tau kalau kekayaannya selama ini dibantu tuyul. "Saya nggak nyangka Bapak pelihara tuyul," kata gue waktu itu. "Saya juga nggak nyangka. Saya pikir itu cuma tikus yang suka ngambil receh." "Itu Togog, Pak. Dia udah 200 tahun bantu Bapak. Waktunya naik gaji." Dan setelah pertemuan yang melibatkan Togog nangis, majikannya pucat pasi, dan Baskara yang ngancem halus—akhirnya Togog dapet kenaikan 10 persen. "Sepuluh persen! Kemenangan kaum buruh!" teriak Togog sambil loncat-loncat. "Lo bukan buruh. Lo tuyul." "Sama aja!"</p>
+        <p>Bu Marni sekarang jadi penjaga tetap pohon kenari—tapi dengan status legal baru. Damar bantuin ngurusin surat-surat biar pohon itu terdaftar sebagai cagar budaya. Bu Marni, untuk pertama kalinya dalam 43 tahun, punya "sertifikat" yang bisa dipegang. "Saya pegang ini," katanya sambil nelusurin kertas itu dengan jari-jari pucatnya, "dan saya ngerasa... diakui."</p>
+        <p>Yudo dan Siska—pasangan LDR paling dramatis se-dunia gaib—akhirnya dapet kabar baik. Jembatan Yudo dan pohon beringin Siska sama-sama dipertahankan. Mereka masih LDR, tapi setidaknya sekarang mereka tau tempat tinggal mereka aman. "Kami tetap ketemu seminggu sekali," kata Yudo. "Tapi sekarang nggak sambil takut-takut." "Plus, kami udah ngajuin formulir pindah domisili," tambah Siska malu-malu. "Doain ya, Mbak."</p>
+        <p>Broto dan Weni... mereka masih berduka. Pemakaman udah hancur. Tiga pocong teman mereka udah lenyap. Tapi mereka dapet tempat baru: di sudut warung, dekat pohon mangga yang rimbun. Di sana, mereka bikin "sudut memori"—tempat di mana makhluk-makhluk yang kehilangan rumah bisa singgah. Dan setiap malam, Weni masih mendongeng. Kali ini bukan buat Dimas—anak asuhnya yang udah pindah—tapi buat anak-anak makhluk lain yang butuh cerita sebelum tidur. "Dimas baik-baik aja," kata Broto suatu malam. "Saya kirim pocong kurir buat ngecek. Dia di luar kota, sekolah baru. Kadang dia masih suka petik bunga." "Lo ngirim pocong kurir?" "Jasanya murah. Cuma bayar seikat kembang."</p>
+
+        <p>Damar Wicaksono berdiri di depan warung, dua minggu setelah revisi proyek. Dia pake kemeja putih, lengan digulung—beda dari kesan formal yang biasanya. Di tangannya ada map, tapi kali ini isinya bukan ancaman. "Mbak Rani." Dia tersenyum. "Warungnya ramai." "Alhamdulillah. Nasi uduknya emang enak." "Saya nyoba?" Dia duduk di bangku depan, pesen seporsi. Beberapa menit kemudian, dia ngangguk-ngangguk sambil ngunyah. "Ini enak. Nenek Mbak yang bikin resepnya?" "Turun-temurun." "Pantes." Dia lanjut makan. Di antara suapan, dia ngomong: "Proyek Grand Kencana resmi direvisi. Area dikurangi 30 persen. Pohon kenari, jembatan, beringin—semua dipertahankan. Mal-nya mundur 200 meter dari batas wilayah."</p>
+        <p>"Dan investornya?"</p>
+        <p>"Awalnya protes. Tapi saya kasih presentasi baru: 'Kawasan Konservasi Budaya Tak Benda'. Saya tunjukin data. Cerita-cerita. Sejarah." Dia tersenyum. "Mereka malah tertarik. Katanya konsepnya unik. Bisa jadi daya tarik."</p>
+        <p>"Marketing."</p>
+        <p>"Selalu." Damar menghabiskan nasi uduknya. "Mbak Rani, saya mau bilang... terima kasih."</p>
+        <p>"Buat apa?"</p>
+        <p>"Buat ngingetin saya kenapa saya masuk bisnis ini awalnya." Dia menatap jalanan depan warung. "Saya masuk properti karena saya pengen bangun sesuatu. Sesuatu yang berguna. Tapi di tengah jalan, saya lupa. Saya cuma ngejar profit, ngejar pengakuan, ngejar pembuktian. Sampai akhirnya saya ketemu Mbak Rani, dan lihat sendiri ada yang lebih penting dari semua itu."</p>
+        <p>"Rumah."</p>
+        <p>"Lebih tepatnya: tempat pulang." Dia berdiri. "Saya masih punya banyak proyek. Tapi saya janji, nggak akan ada lagi yang kayak gini. Saya akan lebih hati-hati."</p>
+        <p>"Gue percaya."</p>
+        <p>"Terima kasih." Dia mengulurkan tangan. Gue menjabatnya. "Sampai jumpa, Mbak Rani. Atau... Bos?"</p>
+        <p>"Jangan panggil gue Bos."</p>
+        <p>"Baik, Bos." Dia pergi sambil tertawa kecil.</p>
+
+        <p>Malam itu, gue duduk di meja kerja—yang sekarang udah lebih rapi karena Sarah maksa gue beli organizer. Baskara di meja sebelah, lagi ngecek arsip. Mbah Kromo di pojokan, itung receh. Suasana normal. Tapi ada yang beda.</p>
+        <p>"Lo tau," gue mulai, "dulu gue pikir hidup gue bakal linear. Kuliah. Lulus. Kerja. Nikah. Pensiun. Mati."</p>
+        <p>"Terus?"</p>
+        <p>"Terus gue dapet warisan warung yang ternyata loket pengaduan alam gaib. Dan sekarang gue duduk di sini, malem-malem, ngurusin formulir pengaduan pocong yang minta izin pindah kuburan."</p>
+        <p>"Linear overrated."</p>
+        <p>"Lo ngomong gitu karena hidup lo juga nggak linear."</p>
+        <p>"Memang." Dia nutup arsipnya, menatap gue. "Tapi gue lebih suka yang sekarang. Daripada yang dulu."</p>
+        <p>"Yang dulu?"</p>
+        <p>"Sendiri. Nggak percaya siapa-siapa. Cuma nunggu semuanya runtuh." Dia berhenti. "Sekarang... ada lo."</p>
+        <p>Gue ngerasain hal yang sama lagi. Jantung berdetak lebih keras. Tapi kali ini gue nggak nahan. "Kara, gue..."</p>
+        <p>"Apa?"</p>
+        <p>"Gue suka sama lo."</p>
+        <p>Dia diem. Matanya menatap gue—kaget, tapi nggak sepenuhnya. Mungkin dia udah tau. Mungkin dia cuma nunggu gue yang ngomong duluan. "Gue tau ini aneh," lanjut gue. "Kita baru kenal beberapa minggu. Lo mantannya patah hati. Gue mantannya—ah, gue nggak punya mantan. Tapi intinya, gue nggak mau cuma jadi 'pemilik portal' buat lo. Gue mau..."</p>
+        <p>"Rani."</p>
+        <p>"Apa?"</p>
+        <p>Dia berdiri, melangkah ke arah gue. "Lo kebanyakan ngomong." Dan sebelum gue bisa protes, dia udah di depan gue. Tangannya naik—kali ini nggak berhenti setengah jalan. Dia sentuh pipi gue. Lembut. Ragu dikit, tapi akhirnya mantap. "Gue juga. Sama lo. Udah dari awal."</p>
+        <p>"Dari awal? Lo barusan aja nyebelin. Masih nyebelin."</p>
+        <p>"Nyebelin adalah love language gue."</p>
+        <p>"Itu love language yang buruk."</p>
+        <p>"Tapi lo tetep suka."</p>
+        <p>Gue nggak bisa ngelak. Dan pas dia maju, ngecup dahi gue—bukan bibir, dahi—gue ngerasain sesuatu yang lebih dari sekadar bahagia. Gue ngerasa pulang.</p>
+    </div>
+
+    <div class="page-number">6</div>
+
+    <!-- ================= EPILOG ================= -->
+    <div class="novel-text">
+        <div class="epilog-title">EPILOG — Tiga Bulan Kemudian</div>
+
+        <p>"RANI! TOLONG! MBAH KROMO LAGI NAGIH RECEH KE PELANGGAN WARUNG!"</p>
+        <p>Gue berlari dari dapur ke depan warung. Di sana, Mbah Kromo—dengan kaos kaki belang-belang barunya (pemberian Sarah, katanya biar stylish)—lagi ngedeketin seorang ibu-ibu yang baru aja beli nasi uduk.</p>
+        <p>"Ibu, maaf, boleh minta receh nggak? Buat dana kesejahteraan tuyul—"</p>
+        <p>"MBAH!"</p>
+        <p>Mbah Kromo melompat. "Bukan minta receh! Aku cuma nawarin program donasi!"</p>
+        <p>"Ibu, maaf, ini cuma promosi." Gue nyengir panik ke ibu-ibu yang sekarang mundur pelan-pelan. "Ini warung biasa. Biasa. Nggak ada tuyul."</p>
+        <p>Ibu-ibu itu pergi dengan tatapan curiga. Mbah Kromo cekikikan. "Kamu payah, Bos Muda. Dulu lebih santai. Sekarang gampang panik."</p>
+        <p>"Dulu gue belum tau kalau tuyul bisa dilihat manusia normal kalau lagi siang!"</p>
+        <p>"Itu bukan sembarang manusia. Itu istri majikan Togog."</p>
+        <p>Gue ngusap muka. "Dan lo nggak bilang?"</p>
+        <p>"Kan seru liat muka kamu."</p>
+        <p>Tiga bulan sejak proyek Grand Kencana direvisi. Tiga bulan sejak Warung Bu Jum resmi jadi Loket Pengaduan Alam Gaib dengan aturan baru. Dan tiga bulan sejak gue jadian sama Baskara Anggara Jati. Jadian. Kata itu masih terasa aneh di lidah. Tapi kenyataannya: gue sekarang punya pacar. Pacar yang setengah makhluk gaib, penjaga portal, lulusan Ilmu Administrasi, dan—masih—nyebelin. Tapi gue nggak akan ganti dia.</p>
+
+        <p>"Ran!" Sarah dateng siang itu, bawa laptop dan setumpuk print-out. Dia sekarang jadi "konsultan sistem administrasi" nggak resmi buat loket. Setiap Sabtu dia ke warung, bantuin upgrade sistem, sambil tetep kerja kantoran di hari biasa.</p>
+        <p>"Gue bikin template baru buat form pengaduan. Sekarang ada kolom 'Jenis Kelamin'—tapi pilihannya banyak. Ternyata nggak semua makhluk ngidentifikasi sebagai laki-laki atau perempuan."</p>
+        <p>"Kayak gimana?"</p>
+        <p>"Genderuwo air, misalnya. Mereka fluid."</p>
+        <p>"Lo riset dari mana?"</p>
+        <p>"Dari ngobrol langsung. Akhir pekan kemarin gue interview satu per satu." Sarah narik kursi, buka laptop. "Oh iya, Bu Marni kirim pesan. Dia minta jadwal konsultasi minggu depan. Masalah baru."</p>
+        <p>"Apa?"</p>
+        <p>"Ada pohon muda tumbuh dekat pohon dia. Katanya pohonnya 'minta izin resmi'. Bu Marni bingung ngurusinnya."</p>
+        <p>"Bayi pohon?"</p>
+        <p>"Kayaknya. Lo harus bikin SOP baru."</p>
+        <p>Gue ngusap muka lagi—kebiasaan baru yang semakin sering. "Oke. Catet."</p>
+        <p>"Udah dicatet. Lo tinggal tanda tangan." Gue tanda tangan. Sarah ngelanjutin ngetik.</p>
+        <p>Dari dapur, Baskara muncul. Rambutnya agak basah—baru aja bantuin Bu Sunarti masak nasi uduk. Dia sekarang lebih sering bantu-bantu di warung siang, selain tugas utamanya sebagai penjaga portal malam.</p>
+        <p>"Ada surat," katanya, nyodorin amplop putih.</p>
+        <p>"Dari siapa?"</p>
+        <p>"Nggak tau. Tadi pagi ada di depan pintu. Alamatnya ke lo."</p>
+        <p>Gue buka amplopnya. Isinya selembar kertas. Tulisan tangan. Tintanya agak aneh—warnanya ungu kehitaman.</p>
+        <p style="font-style:italic; margin-left:1.2rem;">"Kepada Yth. Pemilik Loket Pengaduan Alam Gaib Rayon Kecamatan"</p>
+        <p style="font-style:italic; margin-left:1.2rem;">Dengan hormat,</p>
+        <p style="font-style:italic; margin-left:1.2rem;">Kami dari Loket Pengaduan Alam Gaib Rayon Kotamadya memohon bantuan dan kerja sama. Akhir-akhir ini, wilayah kami mengalami peningkatan kasus yang signifikan terkait konflik lahan antara makhluk gaib dan proyek pembangunan infrastruktur pemerintah. Beberapa portal kecil di wilayah kami sudah runtuh. Puluhan makhluk kehilangan tempat tinggal.</p>
+        <p style="font-style:italic; margin-left:1.2rem;">Kami mendengar kabar tentang keberhasilan Rayon Kecamatan dalam menyelesaikan kasus serupa dengan pihak developer. Oleh karena itu, kami ingin mengundang perwakilan dari Rayon Kecamatan untuk hadir dalam Pertemuan Antar-Rayon yang akan diadakan bulan depan.</p>
+        <p style="font-style:italic; margin-left:1.2rem;">Kami sangat mengharapkan kehadiran Anda.</p>
+        <p style="font-style:italic; margin-left:1.2rem;">Hormat kami, Kepala Loket Pengaduan Alam Gaib Rayon Kotamadya Sulastri"</p>
+        <p>Gue selesai baca. Menatap surat itu. Menatap Baskara. Menatap Sarah. "Rayon Kotamadya," gue ulang. "Ada loket lain."</p>
+        <p>Baskara ngambil surat itu, baca sendiri. Mukanya berubah. "Sulastri. Itu nama yang gue kenal."</p>
+        <p>"Siapa?"</p>
+        <p>"Dia pemilik lama. Satu angkatan sama Bu Jum. Tapi terakhir gue denger, loketnya udah tutup." Dia menatap gue. "Ini berarti..."</p>
+        <p>"Ada masalah yang lebih besar," lengkapin gue.</p>
+        <p>Di luar, langit siang cerah. Tapi di dalam warung kecil ini, gue ngerasain sesuatu yang familiar. Perasaan yang sama waktu pertama kali gue buka pintu gudang selepas maghrib. Perasaan bahwa semuanya baru saja dimulai.</p>
+        <p>"Jadi..." Sarah memecah keheningan. "Kita bakal road trip ke loket pengaduan lain?"</p>
+        <p>"Kayaknya."</p>
+        <p>"Dan gue ikut?"</p>
+        <p>"Kayaknya."</p>
+        <p>"Oke. Tapi gue minta THR duluan."</p>
+        <p>Mbah Kromo, yang dari tadi nguping, langsung berseru: "ITU BARU ANAK BUAH YANG BAIK! THR DULU, KERJA BELAKANGAN!"</p>
+        <p>Gue ketawa. Baskara mendengus. Sarah sibuk ngetik catatan baru. Dan di Warung Bu Jum, di Jalan Kenanga 14, di mana portal antara manusia dan alam gaib masih berdiri—hidup terus berjalan. Dengan segala absurditas, kehangatan, dan keajaibannya.</p>
+        <p>Untuk pertama kalinya dalam hidup gue, gue nggak lagi nunggu hidup gue dimulai. Karena ternyata, hidup gue udah dimulai sejak lama—sejak gue buka pintu itu, sejak gue pilih bertahan, sejak gue nemuin keluarga di tempat yang paling nggak terduga. Warung ini bukan cuma warung. Ini rumah. Dan rumah selalu punya pintu buat siapapun yang butuh pulang.</p>
+
+        <p style="font-style:italic; text-align:right; margin-top:2rem;">— Rani Kusuma Wardani, Pemilik Warung Bu Jum &amp; Loket Pengaduan Alam Gaib Rayon Kecamatan...</p>
+
+        <div class="the-end">~ Tamat ~</div>
+
+        <p style="font-style:italic; text-align:center; font-size:0.95rem; color:#5a4032; margin-top:1.2rem;">Ending yang cukup melegakan. Pesan yang bisa kita ambil dari novel ini adalah "Kamu nggak harus punya hidup yang normal untuk bisa berarti. Kadang, justru di tempat yang paling absurd dan nggak kamu duga—di situlah kamu akhirnya berhenti berlari, dan mulai merasa pulang."</p>
+        <p style="text-align:center; font-size:0.9rem; color:#5a4032; margin-top:0.8rem;">Saya Zeethoven mewakili jajaran direksi yang bertugas mengucapkan terima kasih dan sampai jumpa di novel selanjutnya, Adiós.</p>
+    </div>
+
+    <div class="page-number">7</div>
+
+    <!-- AKHIR -->
+</div>
+
+</body>
+</html>
